@@ -277,7 +277,7 @@
       gap: 10px;
       margin-top: 10px;
     }
-    .char-card {
+    .char-card { position:relative;
       border: 2px solid var(--border);
       border-radius: 24px;
       padding: 12px;
@@ -840,6 +840,8 @@
     .modal-backdrop { z-index: 120; }
     .modal-card { max-height: 85dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .bottom-nav { z-index: 60; }
+
+    .char-card .lock-badge { position:absolute; top:10px; right:10px; font-size:1rem; background:linear-gradient(180deg,#ffe9a8,#ffd166); box-shadow:inset 0 2px 0 #fff,0 4px 8px rgba(180,130,20,.3); }
   </style>
 </head>
 <body>
@@ -899,7 +901,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="icon-pill-btn" id="upgradeTopBtn" type="button" onclick="openUpgradeModal()">👑 5k</button>
+        <button class="icon-pill-btn" id="upgradeTopBtn" type="button" onclick="openUpgradeModal()">👑</button>
         <button class="icon-pill-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Ganti mode siang atau malam">
           <span id="themeIcon">☀️</span>
         </button>
@@ -1495,7 +1497,7 @@
           <div class="char-top">
             <div class="avatar-css">${c.emoji}</div>
             <div>
-              <div class="char-name">${c.name}${locked ? ' <span class="lock-badge">👑 5k</span>' : ''}</div>
+              <div class="char-name">${c.name}${locked ? ' <span class="lock-badge">👑</span>' : ''}</div>
               <div class="char-role">${c.role}</div>
             </div>
           </div>
@@ -2230,7 +2232,7 @@
         el.style.display = state.supporter ? 'none' : 'inline-flex';
       });
       const topBtn = document.getElementById('upgradeTopBtn');
-      if (topBtn) topBtn.textContent = state.supporter ? '👑 Pro' : '👑 5k';
+      if (topBtn) topBtn.textContent = state.supporter ? '👑 Pro' : '👑';
       const msg = document.getElementById('supporterStatusMsg');
       if (msg) msg.textContent = state.supporter ? '✅ Status: Supporter 5k Aktif! Semua fitur terbuka.' : 'Status saat ini: Gratis';
       renderCharacters();
