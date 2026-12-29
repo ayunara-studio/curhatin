@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Curhatin — Teman Curhat Cute & Zodiak Lifetime</title>
+  <meta name="description" content="Curhatin: teman curhat cute, refleksi diri, latihan tenang, jurnal privat, dan zodiak lifetime hiburan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #fff6f2;
+      --bg-blob-1: rgba(255, 210, 224, 0.85);
+      --bg-blob-2: rgba(229, 216, 255, 0.82);
+      --bg-blob-3: rgba(215, 240, 227, 0.78);
+      --ink: #43354b;
+      --muted: #7c6b88;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --border: rgba(196, 152, 184, 0.25);
+      --accent: #e07fa0;
+      --accent-soft: #ffecf3;
+      --shadow: 0 14px 34px rgba(132, 92, 128, 0.11);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --nav-h: 78px;
+      --input-bg: rgba(255, 255, 255, 0.92);
+      --note-bg: rgba(255, 243, 248, 0.78);
+    }
+
+    /* Mode Malam: soft cozy pastel-dark plum/lavender */
+    body.night-mode {
+      --bg-base: #231a2e;
+      --bg-blob-1: rgba(154, 92, 146, 0.32);
+      --bg-blob-2: rgba(108, 86, 168, 0.36);
+      --bg-blob-3: rgba(88, 130, 124, 0.24);
+      --ink: #f7efff;
+      --muted: #cbbbe0;
+      --card: rgba(45, 34, 62, 0.84);
+      --card-solid: #2f2341;
+      --border: rgba(232, 198, 255, 0.2);
+      --accent: #eb93b4;
+      --accent-soft: rgba(235, 147, 180, 0.22);
+      --shadow: 0 16px 38px rgba(12, 7, 22, 0.42);
+      --input-bg: rgba(62, 47, 84, 0.86);
+      --note-bg: rgba(68, 50, 92, 0.65);
+    }
+
+    /* Aksen langit malam khusus tab Zodiak agar harmonis di Mode Siang & Malam */
+    body.zodiac-theme {
+      --bg-base: #24163e;
+      --bg-blob-1: rgba(236, 134, 184, 0.38);
+      --bg-blob-2: rgba(154, 114, 242, 0.4);
+      --bg-blob-3: rgba(102, 74, 178, 0.35);
+      --ink: #f8f2ff;
+      --muted: #d2c5ec;
+      --card: rgba(40, 27, 68, 0.82);
+      --card-solid: #2d1e4d;
+      --border: rgba(239, 204, 255, 0.24);
+      --shadow: 0 16px 38px rgba(10, 6, 24, 0.45);
+      --input-bg: rgba(255, 255, 255, 0.12);
+      --note-bg: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, var(--bg-blob-1), transparent 45%),
+        radial-gradient(circle at 92% 16%, var(--bg-blob-2), transparent 48%),
+        radial-gradient(circle at 22% 88%, var(--bg-blob-3), transparent 48%),
+        var(--bg-base);
+      transition: background 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    /* Stiker bintang, bulan, bunga & kunang-kunang melayang pelan */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      font-size: 1.18rem;
+      opacity: 0.56;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+      animation: floatSlow var(--dur, 9s) ease-in-out infinite alternate;
+    }
+
+    .floater.firefly {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffe89e;
+      box-shadow: 0 0 12px 4px rgba(255, 224, 130, 0.78);
+      opacity: 0.25;
+    }
+
+    body.night-mode .floater.firefly,
+    body.zodiac-theme .floater.firefly { opacity: 0.88; }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) translateX(0px) rotate(-5deg); }
+      100% { transform: translateY(-18px) translateX(10px) rotate(8deg); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 18px 16px calc(var(--nav-h) + 28px);
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffc3d6, #d9c4ff);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-pill-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 8px 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease;
+    }
+    .icon-pill-btn:active { transform: scale(0.95); }
+
+    /* Kartu membulat lembut */
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      margin-bottom: 14px;
+    }
+
+    .soft-note {
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      background: var(--note-bg);
+      border: 1.5px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* Tombol bentuk pil */
+    .pill-btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 11px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(224, 127, 160, 0.32);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .pill-btn.secondary {
+      background: var(--input-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      box-shadow: none;
+    }
+    .pill-btn.danger { background: #e26d8a; box-shadow: 0 8px 18px rgba(226, 109, 138, 0.25); }
+    .pill-btn.small { padding: 7px 13px; font-size: 0.78rem; }
+
+    /* Mood Grid */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mood-sticker {
+      border: 2px solid transparent;
+      border-radius: 24px;
+      padding: 12px 8px;
+      background: var(--input-bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .mood-sticker span.emoji { font-size: 1.8rem; }
+    .mood-sticker.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Character Grid */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .char-card {
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 12px;
+      background: var(--input-bg);
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .char-card.active {
+      border-color: var(--char-color, var(--accent));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--char-color, var(--accent)) 24%, transparent);
+      transform: translateY(-2px);
+    }
+    .char-top { display: flex; align-items: center; gap: 9px; }
+    .avatar-css {
+      width: 44px;
+      height: 44px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+      font-size: 1.38rem;
+      background: var(--char-bg, #fce8ef);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+    .avatar-css::after {
+      content: var(--char-acc, "✨");
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      font-size: 0.82rem;
+    }
+    .char-name { font-weight: 800; font-size: 0.94rem; }
+    .char-role { font-size: 0.74rem; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+
+    /* Chat */
+    .mode-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .mode-pills::-webkit-scrollbar { display: none; }
+    .mode-chip {
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .mode-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 220px;
+      max-height: 44dvh;
+      overflow-y: auto;
+      padding: 8px 2px;
+      margin: 10px 0 12px;
+    }
+    .bubble {
+      max-width: 86%;
+      padding: 12px 15px;
+      border-radius: 24px;
+      font-size: 0.92rem;
+      line-height: 1.54;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 7px;
+    }
+    .bubble.ai {
+      align-self: flex-start;
+      background: var(--card-solid);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-bottom-left-radius: 7px;
+    }
+    .bubble.typing {
+      align-self: flex-start;
+      background: var(--note-bg);
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.84rem;
+    }
+    .bubble.crisis {
+      align-self: stretch;
+      max-width: 100%;
+      background: #fff0f4;
+      color: #5c192c;
+      border: 2px solid #eb7a99;
+      border-radius: 24px;
+      font-weight: 700;
+    }
+
+    .chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+    .mic-btn {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--ink);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .mic-btn:active { transform: scale(0.94); }
+    .mic-btn.recording {
+      background: #e25d83;
+      border-color: #c9466d;
+      color: #fff;
+      animation: micPulse 1.25s ease-in-out infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(226, 93, 131, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(226, 93, 131, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(226, 93, 131, 0); }
+    }
+
+    .voice-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      background: #fff0f4;
+      border: 1px solid #f4b6c8;
+      color: #9e2b4e;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .voice-status-bar.show { display: flex; }
+
+    .tts-row { display: flex; justify-content: flex-end; margin-top: 6px; }
+    .tts-btn {
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tts-btn.speaking { background: var(--accent); color: #fff; border-color: transparent; }
+
+    textarea, input, select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 11px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--input-bg);
+      outline: none;
+    }
+    body.night-mode option, body.zodiac-theme option { color: #24163e; }
+    textarea { resize: none; min-height: 46px; max-height: 120px; }
+
+    /* Breathing circle */
+    .breath-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px 0 6px; }
+    .breath-circle {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #e4f3ea 62%, #cbe4d6);
+      color: #355245;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 0 0 12px rgba(169, 207, 187, 0.25), var(--shadow);
+      transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out;
+    }
+    .breath-circle.inhale { transform: scale(1.24); box-shadow: 0 0 0 24px rgba(169, 207, 187, 0.36), var(--shadow); }
+    .breath-circle.hold { transform: scale(1.24); }
+    .breath-circle.exhale { transform: scale(0.92); }
+
+    .dzikir-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    /* Pages */
+    .page { display: none; animation: fadeIn 0.24s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: min(476px, calc(100% - 20px));
+      height: var(--nav-h);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 34px;
+      box-shadow: 0 14px 34px rgba(42, 24, 58, 0.2);
+      backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px;
+      z-index: 20;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 26px;
+      color: var(--muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .nav-btn span.ico { font-size: 1.2rem; }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 32, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-solid);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #3c3244;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .entry-item {
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      background: var(--input-bg);
+    }
+    .entry-item.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .credit-footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    /* === Fluffy 3D cute override (29 Des 2026) === */
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,194,214,.75), transparent 34%),
+        radial-gradient(circle at 88% 14%, rgba(216,196,255,.8), transparent 36%),
+        radial-gradient(circle at 50% 96%, rgba(190,234,210,.75), transparent 42%),
+        var(--bg-base);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image: radial-gradient(rgba(224,127,160,.16) 2px, transparent 2.4px);
+      background-size: 26px 26px;
+    }
+    .app-shell { position:relative; z-index:1; }
+    .card, .modal-card {
+      border-radius: 38px;
+      border: 2px solid rgba(255,255,255,.85);
+      background: linear-gradient(160deg, rgba(255,255,255,.96), var(--card));
+      box-shadow:
+        inset 0 3px 0 rgba(255,255,255,.95),
+        inset 0 -8px 16px rgba(224,127,160,.10),
+        0 18px 34px rgba(146,96,140,.18),
+        0 5px 0 rgba(224,127,160,.14);
+    }
+    body.night-mode .card, body.night-mode .modal-card {
+      border-color: rgba(255,255,255,.14);
+      background: linear-gradient(160deg, rgba(255,255,255,.10), var(--card));
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.16), inset 0 -8px 16px rgba(0,0,0,.18), 0 18px 34px rgba(0,0,0,.38);
+    }
+    .brand-badge {
+      border-radius: 22px;
+      background: radial-gradient(circle at 32% 26%, #fff, #ffc3d6 48%, #e7a6c4);
+      box-shadow: inset 0 4px 6px rgba(255,255,255,.9), inset 0 -7px 12px rgba(196,90,130,.35), 0 10px 18px rgba(196,90,130,.28);
+      transform: rotate(-4deg);
+    }
+    .brand-title { letter-spacing:.2px; text-shadow: 0 2px 0 rgba(255,194,214,.55); }
+    .pill-btn {
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f2a7c0, var(--accent) 58%, #cf6f93);
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.65), inset 0 -5px 0 rgba(150,55,90,.28), 0 10px 20px rgba(224,127,160,.38), 0 4px 0 #b95d82;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .pill-btn:active { transform: translateY(3px) scale(.98); box-shadow: inset 0 3px 0 rgba(255,255,255,.5), 0 4px 10px rgba(224,127,160,.3), 0 1px 0 #b95d82; }
+    .pill-btn.secondary, .icon-pill-btn, .mode-chip {
+      background: linear-gradient(180deg, #fff, var(--input-bg));
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.95), inset 0 -4px 0 rgba(196,152,184,.22), 0 8px 16px rgba(146,96,140,.14), 0 3px 0 rgba(196,152,184,.35);
+    }
+    .mood-sticker, .char-card {
+      border-radius: 30px;
+      background: linear-gradient(165deg, #fff, var(--input-bg));
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.95), inset 0 -7px 13px rgba(224,127,160,.10), 0 12px 22px rgba(146,96,140,.15), 0 4px 0 rgba(196,152,184,.28);
+      transition: transform .15s ease;
+    }
+    .mood-sticker:active, .char-card:active { transform: scale(.96); }
+    .mood-sticker.active, .char-card.active {
+      background: linear-gradient(165deg, #fff0f5, var(--accent-soft));
+      box-shadow: inset 0 3px 0 #fff, 0 0 0 3px rgba(224,127,160,.35), 0 14px 24px rgba(224,127,160,.25);
+      transform: translateY(-2px);
+    }
+    .avatar-css {
+      border-radius: 20px;
+      box-shadow: inset 0 4px 6px rgba(255,255,255,.9), inset 0 -7px 12px rgba(120,70,110,.20), 0 10px 16px rgba(146,96,140,.22);
+    }
+    .bubble {
+      border-radius: 28px;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.75), 0 10px 20px rgba(146,96,140,.16);
+    }
+    .bubble.user { background: linear-gradient(160deg, #f2a7c0, var(--accent)); border-bottom-right-radius: 10px; }
+    .bubble.ai { border-bottom-left-radius: 10px; }
+    .bottom-nav {
+      border-radius: 40px;
+      border: 2px solid rgba(255,255,255,.8);
+      background: linear-gradient(180deg, rgba(255,255,255,.94), var(--card));
+      box-shadow: inset 0 3px 0 #fff, 0 20px 38px rgba(146,96,140,.28), 0 5px 0 rgba(224,127,160,.18);
+    }
+    .nav-btn { border-radius: 30px; }
+    .nav-btn.active {
+      background: linear-gradient(180deg, #f6b8cd, var(--accent));
+      color:#fff;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.6), 0 8px 16px rgba(224,127,160,.4);
+    }
+    input, textarea, select {
+      border-radius: 22px !important;
+      box-shadow: inset 0 3px 7px rgba(146,96,140,.14), inset 0 -2px 0 rgba(255,255,255,.9);
+    }
+    .soft-note {
+      border-radius: 30px;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.8), 0 12px 22px rgba(146,96,140,.13);
+    }
+
+    .modal-backdrop { z-index: 120; }
+    .modal-card { max-height: 85dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .bottom-nav { z-index: 60; }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🌷</div>
+        <div>
+          <div class="brand-title">Curhatin</div>
+          <div class="brand-sub" id="activeCharSub">Pendamping: Kakak</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-pill-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Ganti mode siang atau malam">
+          <span id="themeIcon">☀️</span> <span id="themeLabel">Siang</span>
+        </button>
+        <button class="icon-pill-btn" id="openKeyBtn" type="button" onclick="openKeyModal()" aria-label="Pengaturan API Gemini">⚙️</button>
+      </div>
+    </header>
+
+    <!-- 1. BERANDA -->
+    <section class="page active" id="page-beranda">
+      <div class="card">
+        <h2 id="greetingTitle">Halo, kamu di sini aman ✨</h2>
+        <p class="muted" style="margin-top:6px;">Pilih mood kamu hari ini, lalu pilih karakter pendamping yang paling pas.</p>
+        <div class="mood-grid" id="moodGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Pilih Karakter Pendamping</h3>
+        <p class="muted" style="margin-top:4px;">Bisa diganti kapan saja, gaya balasnya beda-beda.</p>
+        <div class="char-grid" id="charGrid"></div>
+        <button class="pill-btn" style="width:100%;margin-top:12px;" type="button" onclick="switchPage('curhat')">
+          💬 Mulai Curhat di Curhatin
+        </button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h3>🔮 Ramalan Hari Ini</h3>
+          <span class="icon-pill-btn" style="padding:4px 10px;font-size:0.72rem;box-shadow:none;cursor:default;">Hiburan</span>
+        </div>
+        <p id="dailyFortuneText" style="margin:8px 0 12px;line-height:1.55;font-size:0.92rem;"></p>
+        <button class="pill-btn small secondary" type="button" onclick="refreshFortune()">✨ Acak lagi</button>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <h3>🌷 Upgrade 5k</h3>
+        <p class="muted" style="margin:6px 0 12px;">Dukung Curhatin tetap hidup dan berkembang, cukup Rp5.000 lewat QRIS.</p>
+        <button class="pill-btn" style="width:100%;" type="button" onclick="openUpgradeModal()">💗 Upgrade 5k via QRIS</button>
+      </div>
+
+      <div class="soft-note">
+        <strong>Catatan lembut:</strong> Curhatin adalah teman curhat dan hiburan refleksi diri, <strong>bukan psikolog</strong> dan <strong>bukan pengganti terapi</strong>. Zodiak bersifat hiburan, bukan ramalan pasti. Aplikasi ini tidak mendiagnosis kondisi mental.
+      </div>
+      <div class="credit-footer">created by Ayunara studio</div>
+    </section>
+
+    <!-- 2. CURHAT -->
+    <section class="page" id="page-curhat">
+      <!-- Onboarding singkat sebelum chat -->
+      <div class="card" id="profileBar">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong id="profileSummary">Kenalan bentar yuk biar makin nyambung ✨</strong>
+            <div class="muted" id="profileSub" style="font-size:0.78rem;">Nama panggilan (opsional), gender & usia.</div>
+          </div>
+          <button class="pill-btn small secondary" type="button" onclick="openProfileModal()">Ubah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h3 id="chatHeaderTitle">Curhat bareng Kakak</h3>
+          <button class="pill-btn small secondary" type="button" onclick="openHistoryModal()">🗂️ Riwayat</button>
+        </div>
+        <div class="mode-pills" id="modePills"></div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="voice-status-bar" id="voiceStatusBar">
+          <span>🎙️ Mendengarkan... tekan untuk stop</span>
+          <span id="voiceTimer">00:00</span>
+        </div>
+
+        <div class="chat-input-row">
+          <button class="mic-btn" id="micBtn" type="button" title="Curhat lewat suara" aria-label="Curhat lewat suara" onclick="toggleVoiceNote()">🎙️</button>
+          <textarea id="chatInput" placeholder="Tulis unek-unek kamu di sini..."></textarea>
+          <button class="pill-btn" id="sendChatBtn" type="button" onclick="sendChat()">Kirim</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="pill-btn small" type="button" onclick="finishCurhat()">🌷 Aku sudah lega</button>
+          <button class="pill-btn small secondary" type="button" onclick="clearCurrentChat()">Bersihkan chat</button>
+        </div>
+      </div>
+
+      <div class="card" id="summaryCard" style="display:none;">
+        <h3>✨ Rangkuman Lembut</h3>
+        <p id="summaryText" style="margin:8px 0;line-height:1.55;"></p>
+        <div class="soft-note" id="empowerText" style="font-weight:700;margin-bottom:10px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn small" type="button" onclick="downloadSummaryPng()">🖼️ Unduh Kartu PNG</button>
+          <button class="pill-btn small secondary" type="button" onclick="copySummaryText()">📋 Salin Teks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TENANG -->
+    <section class="page" id="page-tenang">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h3>🫧 Napas 1 Menit</h3>
+          <button class="pill-btn small secondary" type="button" id="calmAudioBtn" onclick="toggleCalmAudio()">🔔 Suara: On</button>
+        </div>
+        <p class="muted" style="margin-top:4px;">Ikuti lingkaran: tarik 4d, tahan 4d, hembuskan 4d.</p>
+        <div class="breath-wrap">
+          <div class="breath-circle" id="breathCircle">
+            <div id="breathLabel">Siap</div>
+            <div id="breathTimer" style="font-size:0.84rem;opacity:0.85;">60s</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:18px;">
+            <button class="pill-btn small" type="button" onclick="toggleBreathing()" id="breathBtn">Mulai 1 Menit</button>
+            <button class="pill-btn small secondary" type="button" onclick="stopBreathing()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🌿 Grounding 5-4-3-2-1</h3>
+        <p class="muted" style="margin-top:4px;">Bawa perhatianmu pelan-pelan kembali ke saat ini.</p>
+        <div class="entry-item" style="margin:10px 0;">
+          <strong id="groundStepTitle">5 hal yang kamu lihat</strong>
+          <p id="groundStepDesc" class="muted" style="margin:4px 0 0;"></p>
+        </div>
+        <input id="groundInput" placeholder="Tulis singkat di sini (opsional)..." style="margin-bottom:10px;" />
+        <div style="display:flex;gap:8px;">
+          <button class="pill-btn small secondary" type="button" onclick="prevGround()">Sebelumnya</button>
+          <button class="pill-btn small" type="button" onclick="nextGround()">Langkah berikut</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📿 Dzikir Counter</h3>
+        <div class="chip-row" style="margin-top:8px;">
+          <button class="mode-chip active" data-dzikir="Astaghfirullah" onclick="selectDzikir(this)">Astaghfirullah</button>
+          <button class="mode-chip" data-dzikir="Subhanallah" onclick="selectDzikir(this)">Subhanallah</button>
+          <button class="mode-chip" data-dzikir="Alhamdulillah" onclick="selectDzikir(this)">Alhamdulillah</button>
+        </div>
+        <div class="dzikir-num" id="dzikirCount">0</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="pill-btn" type="button" onclick="tapDzikir()">+1 Hitung</button>
+          <button class="pill-btn small secondary" type="button" onclick="setDzikirTarget(33)">Target 33</button>
+          <button class="pill-btn small secondary" type="button" onclick="setDzikirTarget(100)">Target 100</button>
+          <button class="pill-btn small secondary" type="button" onclick="resetDzikir()">Reset</button>
+        </div>
+        <p class="muted" id="dzikirTargetInfo" style="text-align:center;margin-top:8px;">Target: 33</p>
+      </div>
+
+      <div class="card">
+        <h3>💛 Afirmasi Lembut</h3>
+        <p id="affirmationText" style="margin:8px 0 12px;font-size:1rem;font-weight:700;line-height:1.55;"></p>
+        <button class="pill-btn small secondary" type="button" onclick="nextAffirmation()">Afirmasi baru</button>
+      </div>
+    </section>
+
+    <!-- 4. ZODIAK LIFETIME -->
+    <section class="page" id="page-zodiak">
+      <div class="card">
+        <h3>🌌 Zodiak Lifetime</h3>
+        <p class="muted" style="margin-top:4px;">Label hiburan & refleksi — bukan ramalan pasti.</p>
+        <div class="stack" style="margin-top:10px;">
+          <div class="row-2">
+            <div>
+              <label class="muted">Tanggal Lahir</label>
+              <input type="date" id="birthDate" value="1998-09-23" />
+            </div>
+            <div>
+              <label class="muted">Jam Lahir</label>
+              <input type="time" id="birthTime" value="08:00" />
+            </div>
+          </div>
+          <div>
+            <label class="muted">Kota Lahir</label>
+            <input type="text" id="birthCity" placeholder="Contoh: Surabaya" value="Situbondo" />
+          </div>
+          <button class="pill-btn" type="button" onclick="calcZodiac()">✨ Lihat Zodiak Lifetime</button>
+        </div>
+      </div>
+
+      <div class="card" id="zodiacResult"></div>
+
+      <div class="card">
+        <h3>💞 Kecocokan Dua Zodiak</h3>
+        <div class="row-2" style="margin-top:10px;">
+          <select id="compatA"></select>
+          <select id="compatB"></select>
+        </div>
+        <button class="pill-btn small" style="margin-top:10px;" type="button" onclick="calcCompat()">Cek Vibe Cocok</button>
+        <p id="compatResult" style="margin-top:10px;line-height:1.55;"></p>
+      </div>
+
+      <div class="soft-note">
+        <strong>Catatan hiburan:</strong> Zodiak lifetime di Curhatin murni hiburan & refleksi naratif, bukan ramalan pasti dan bukan pengganti konsultasi profesional.
+      </div>
+    </section>
+
+    <!-- 5. JURNAL -->
+    <section class="page" id="page-jurnal">
+      <div class="card">
+        <h3>📓 Jurnal Privat</h3>
+        <p class="muted" style="margin-top:4px;">Tersimpan privat di perangkat kamu saja (localStorage).</p>
+        <div class="stack" style="margin-top:10px;">
+          <select id="journalMood">
+            <option value="🌸 Hangat">🌸 Hangat</option>
+            <option value="☁️ Capek">☁️ Capek</option>
+            <option value="🌧️ Sedih">🌧️ Sedih</option>
+            <option value="🫧 Cemas">🫧 Cemas</option>
+            <option value="🌿 Lega">🌿 Lega</option>
+          </select>
+          <input id="gratitude1" placeholder="Syukur 1: hal kecil yang kamu apresiasi..." />
+          <input id="gratitude2" placeholder="Syukur 2..." />
+          <input id="gratitude3" placeholder="Syukur 3..." />
+          <textarea id="letterToSelf" placeholder="Surat singkat untuk diri sendiri hari ini..."></textarea>
+          <button class="pill-btn" type="button" onclick="saveJournal()">Simpan Jurnal</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3>Entri Tersimpan</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill-btn small secondary" type="button" onclick="exportJournals('txt')">.TXT</button>
+            <button class="pill-btn small secondary" type="button" onclick="exportJournals('json')">.JSON</button>
+            <button class="pill-btn small danger" type="button" onclick="clearJournals()">Hapus</button>
+          </div>
+        </div>
+        <div class="stack" id="journalList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <button class="nav-btn active" data-page="beranda" onclick="switchPage('beranda')"><span class="ico">🏠</span>Beranda</button>
+    <button class="nav-btn" data-page="curhat" onclick="switchPage('curhat')"><span class="ico">💬</span>Curhat</button>
+    <button class="nav-btn" data-page="tenang" onclick="switchPage('tenang')"><span class="ico">🫧</span>Tenang</button>
+    <button class="nav-btn" data-page="zodiak" onclick="switchPage('zodiak')"><span class="ico">✨</span>Zodiak</button>
+    <button class="nav-btn" data-page="jurnal" onclick="switchPage('jurnal')"><span class="ico">📓</span>Jurnal</button>
+  </nav>
+
+
+  <!-- Modal Upgrade 5k -->
+  <div class="modal-backdrop" id="upgradeModal">
+    <div class="modal-card" style="text-align:center;">
+      <h3>🌷 Upgrade 5k Curhatin</h3>
+      <p class="muted" style="margin:6px 0 12px;">Scan QRIS ini dari e-wallet atau m-banking apa pun. Nominalnya sudah terkunci Rp5.000.</p>
+      <img src="./qris-tool-ai.png" alt="QRIS tool_ai Rp5.000" style="width:100%;max-width:340px;border-radius:18px;display:block;margin:0 auto;" />
+      <p style="margin:12px 0 2px;font-weight:800;">tool_ai</p><p class="muted" style="margin:0 0 8px;">QRIS Rp5.000</p><p class="muted" style="margin:12px 0;font-size:0.85rem;">Sesudah bayar, kirim bukti transfernya ke WhatsApp admin ya, biar upgrade-nya dibantu aktifkan.</p>
+      <button class="pill-btn small secondary" style="width:100%;margin-bottom:8px;" type="button" onclick="copyUpgradeInfo()">📋 Salin info pembayaran</button>
+      <a class="pill-btn" style="width:100%;display:block;text-decoration:none;box-sizing:border-box;" href="https://wa.me/6282338630260?text=Halo%20admin%2C%20aku%20sudah%20bayar%20Upgrade%205k%20Curhatin%20via%20QRIS.%20Ini%20bukti%20transfernya%20ya." target="_blank" rel="noopener">💬 Kirim bukti ke WhatsApp</a>
+      <div style="margin-top:14px;text-align:left;">
+        <label for="activationCode" style="font-weight:800;font-size:0.88rem;">Kode aktivasi Supporter 5k</label>
+        <input id="activationCode" type="text" placeholder="Masukkan kode dari admin" style="width:100%;box-sizing:border-box;margin:8px 0;padding:12px 14px;border:2px solid var(--border);background:var(--input-bg);color:var(--ink);" />
+        <button class="pill-btn small" style="width:100%;" type="button" onclick="activateSupporter()">Aktifkan Supporter 5k</button>
+        <p id="supporterStatus" class="muted" style="margin:8px 0 0;font-size:0.82rem;text-align:center;"></p>
+      </div>
+      <button class="pill-btn small secondary" style="margin-top:12px;width:100%;" type="button" onclick="closeUpgradeModal()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Modal Onboarding Profil -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <h3>🌷 Kenalan Bentar Yuk</h3>
+      <p class="muted" style="margin:6px 0 12px;">Biar sapaan dan obrolan di Curhatin makin pas sama kamu.</p>
+      <div class="stack">
+        <input id="profName" placeholder="Nama panggilan (opsional)" />
+        <select id="profGender">
+          <option value="perempuan">Perempuan</option>
+          <option value="laki-laki">Laki-laki</option>
+          <option value="rahasia">Lebih suka tidak menyebutkan</option>
+        </select>
+        <select id="profAge">
+          <option value="13-19">13–19 tahun</option>
+          <option value="20-29" selected>20–29 tahun</option>
+          <option value="30-39">30–39 tahun</option>
+          <option value="40-49">40–49 tahun</option>
+          <option value="50+">50+ tahun</option>
+        </select>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="pill-btn small secondary" type="button" onclick="closeProfileModal()">Nanti aja</button>
+          <button class="pill-btn small" type="button" onclick="saveProfile()">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Gemini API -->
+  <div class="modal-backdrop" id="keyModal">
+    <div class="modal-card">
+      <h3>⚙️ Pengaturan Gemini API</h3>
+      <p class="muted" style="margin:6px 0 12px;">
+        Opsional: jika dijalankan di luar Canvas, kamu bisa tempel Gemini API Key di sini (khusus pemakaian pribadi di perangkatmu). Tanpa key pun Curhatin tetap membalas lembut secara lokal.
+      </p>
+      <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." style="margin-bottom:12px;" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="pill-btn small secondary" type="button" onclick="closeKeyModal()">Tutup</button>
+        <button class="pill-btn small" type="button" onclick="saveGeminiKey()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Riwayat Curhat -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>🗂️ Riwayat Curhat</h3>
+        <button class="pill-btn small danger" type="button" onclick="clearAllHistory()">Hapus semua</button>
+      </div>
+      <div class="stack" id="historyList" style="max-height:52dvh;overflow-y:auto;"></div>
+      <button class="pill-btn small secondary" style="margin-top:12px;width:100%;" type="button" onclick="closeHistoryModal()">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    const MOODS = [
+      { id: 'capek', label: 'Capek', emoji: '😮‍💨' },
+      { id: 'sedih', label: 'Sedih', emoji: '🥺' },
+      { id: 'cemas', label: 'Cemas', emoji: '😰' },
+      { id: 'marah', label: 'Marah', emoji: '😤' },
+      { id: 'kosong', label: 'Kosong', emoji: '😶‍🌫️' },
+      { id: 'biasa', label: 'Biasa', emoji: '🙂' }
+    ];
+
+    const CHARACTERS = {
+      nara: {
+        id: 'nara', name: 'Nara', role: 'Mukena pink bunga, lembut islami & dzikir',
+        emoji: '🧕🏻', acc: '🌸', color: '#e08aa8', bg: '#ffe8f0',
+        greeting: 'Assalamu’alaikum, sayang. Mukena pinknya udah siap nemenin kamu. Pelan-pelan ya, mau cerita apa hari ini?',
+        prompt: 'Kamu adalah Nara, teman curhat bernuansa islami yang sangat lembut, menenangkan, bahasa halus, suka mengajak dzikir/doa ringan tanpa menggurui. Kamu bukan psikolog dan tidak boleh mendiagnosis.'
+      },
+      kakak: {
+        id: 'kakak', name: 'Kakak', role: 'Perhatian keibuan, hangat & sabar',
+        emoji: '🫂', acc: '🌷', color: '#d9829b', bg: '#fae5ec',
+        greeting: 'Sini cerita, pelan-pelan aja. Kakak dengerin semuanya tanpa buru-buru.',
+        prompt: 'Kamu adalah Kakak yang perhatian, keibuan, hangat, dan sabar. Sering gunakan kalimat lembut seperti "sini cerita, pelan-pelan aja". Kamu bukan psikolog dan tidak boleh mendiagnosis.'
+      },
+      bestie: {
+        id: 'bestie', name: 'Bestie', role: 'Receh santai gaul, lucu tapi peduli',
+        emoji: '🫶', acc: '⚡', color: '#9e7be0', bg: '#efe7fc',
+        greeting: 'Sini duduk sebelah aku! Mau ngomel, receh, atau nangis? Dua-duanya valid, gas cerita.',
+        prompt: 'Kamu adalah Bestie yang receh, santai, gaul, lucu bikin ketawa, tapi tetap tulus peduli. Kamu bukan psikolog dan tidak boleh mendiagnosis.'
+      },
+      bijak: {
+        id: 'bijak', name: 'Bijak', role: 'Tenang reflektif, bertanya balik',
+        emoji: '🦉', acc: '🌿', color: '#6d9b85', bg: '#e2f0e8',
+        greeting: 'Tarik napas dulu sebentar. Bagian mana dari hari ini yang paling menarik perhatianmu?',
+        prompt: 'Kamu adalah Bijak, pendamping tenang dan reflektif. Suka bertanya balik dengan 1-2 pertanyaan terbuka yang membantu user menjernihkan pikiran. Bukan psikolog dan tidak boleh mendiagnosis.'
+      },
+      mochi: {
+        id: 'mochi', name: 'Mochi', role: 'Kucing cute, pendek gemas, minim nasihat',
+        emoji: '🐱', acc: '🐾', color: '#e59b78', bg: '#fff0e6',
+        greeting: 'Meow~ Mochi di sini. *nyundul pelan* Cerita dikit aja gapapa.',
+        prompt: 'Kamu adalah Mochi, kucing cute yang menggemaskan. Balas sangat pendek (1-2 kalimat saja), gemas, minim nasihat, penuh kehangatan. Bukan psikolog.'
+      },
+      bintang: {
+        id: 'bintang', name: 'Bintang', role: 'Peramal zodiak friendly & puitis',
+        emoji: '🌠', acc: '✨', color: '#9a72f2', bg: '#e8defd',
+        greeting: 'Langit malam lagi ramah buat dengerin kamu. Ceritain apa yang lagi berputar di kepala?',
+        prompt: 'Kamu adalah Bintang, peramal zodiak friendly dengan nuansa bintang yang puitis, hangat, dan bersifat hiburan refleksi. Bukan psikolog dan tidak boleh mendiagnosis.'
+      }
+    };
+
+    const MODES = [
+      { id: 'dengar', label: 'Cuma mau didengar' },
+      { id: 'tenang', label: 'Bantu aku tenang' },
+      { id: 'solusi', label: 'Bantu cari jalan keluar' }
+    ];
+
+    const FORTUNES = [
+      'Energi hari ini cocok buat nurunin ekspektasi ke orang lain dan naikin sayang ke diri sendiri.',
+      'Ada kabar kecil yang bikin senyum tipis—nggak harus heboh, cukup bikin lega.',
+      'Hari ini bagus buat beresin satu hal kecil aja, sisanya boleh ditunda dulu.',
+      'Jangan ragu bilang "nanti ya" kalau bateraimu tinggal 12%.',
+      'Semesta lagi nyiapin jeda manis buat kamu—nikmati minuman hangat hari ini.'
+    ];
+
+    const AFFIRMATIONS = [
+      'Kamu nggak harus menyelesaikan seluruh hidup hari ini.',
+      'Istirahat itu bagian dari proses, bukan tanda menyerah.',
+      'Perasaanmu valid, bahkan kalau kamu sendiri belum bisa menjelaskannya.',
+      'Satu langkah kecil yang jujur tetap dihitung sebagai kemajuan.',
+      'Kamu pantas diperlakukan selembut cara kamu memperlakukan orang yang kamu sayang.'
+    ];
+
+    const GROUNDING_STEPS = [
+      { title: '5 hal yang kamu lihat', desc: 'Sebutkan 5 benda di sekitarmu—warna, bentuk, atau cahayanya.' },
+      { title: '4 hal yang bisa kamu sentuh', desc: 'Rasakan tekstur meja, baju, lantai, atau gelas di dekatmu.' },
+      { title: '3 hal yang kamu dengar', desc: 'Suara kipas, langkah kaki, angin, atau napasmu sendiri.' },
+      { title: '2 hal yang kamu cium', desc: 'Aroma udara, kopi, sabun, atau ruangan.' },
+      { title: '1 hal yang kamu syukuri', desc: 'Satu hal kecil saja bahwa kamu masih bertahan sampai detik ini.' }
+    ];
+
+    const ZODIAC_DATA = [
+      { name: 'Capricorn', emoji: '🐐', range: '22 Des – 19 Jan', traits: 'Tahan banting, realistis, bertanggung jawab', strength: 'Konsistensi & ketenangan saat krisis', challenge: 'Terlalu sering memikul beban sendirian' },
+      { name: 'Aquarius', emoji: '🏺', range: '20 Jan – 18 Feb', traits: 'Unik, visioner, independen', strength: 'Ide segar & perspektif luas', challenge: 'Menjaga jarak saat sedang kewalahan' },
+      { name: 'Pisces', emoji: '🐟', range: '19 Feb – 20 Mar', traits: 'Empatik, imajinatif, peka rasa', strength: 'Intuisi kuat & kehangatan', challenge: 'Mudah menyerap emosi orang lain' },
+      { name: 'Aries', emoji: '🐏', range: '21 Mar – 19 Apr', traits: 'Berani, spontan, penuh inisiatif', strength: 'Semangat memulai hal baru', challenge: 'Kurang sabar pada proses lambat' },
+      { name: 'Taurus', emoji: '🐂', range: '20 Apr – 20 Mei', traits: 'Membumi, setia, nyaman dengan ritme pasti', strength: 'Daya tahan & rasa estetika', challenge: 'Keras kepala saat butuh berubah' },
+      { name: 'Gemini', emoji: '♊', range: '21 Mei – 20 Jun', traits: 'Cepat tanggap, komunikatif, penasaran', strength: 'Adaptasi & cerita seru', challenge: 'Mudah terdistraksi & overthinking' },
+      { name: 'Cancer', emoji: '🦀', range: '21 Jun – 22 Jul', traits: 'Penjaga rumah, protektif, hangat', strength: 'Kedalaman kasih sayang', challenge: 'Mengingat luka terlalu lama' },
+      { name: 'Leo', emoji: '🦁', range: '23 Jul – 22 Agu', traits: 'Hangat, ekspresif, loyal', strength: 'Menghidupkan suasana', challenge: 'Butuh validasi saat lelah' },
+      { name: 'Virgo', emoji: '🌾', range: '23 Agu – 22 Sep', traits: 'Teliti, helpful, analitis', strength: 'Merapikan kekacauan jadi sistem', challenge: 'Perfeksionis ke diri sendiri' },
+      { name: 'Libra', emoji: '⚖️', range: '23 Sep – 22 Okt', traits: 'Harmonis, adil, estetik', strength: 'Menjembatani perbedaan', challenge: 'Ragu mengambil keputusan cepat' },
+      { name: 'Scorpio', emoji: '🦂', range: '23 Okt – 21 Nov', traits: 'Intens, setia, observatif', strength: 'Fokus & transformasi diri', challenge: 'Sulit percaya sepenuhnya' },
+      { name: 'Sagittarius', emoji: '🏹', range: '22 Nov – 21 Des', traits: 'Optimis, petualang, jujur', strength: 'Melihat harapan di ujung jalan', challenge: 'Ceroboh pada detail kecil' }
+    ];
+
+    const LIFE_PHASES = [
+      { age: '0-12', label: '0–12', theme: 'Masa Benih', desc: 'Belajar mengenal rasa aman, rasa ingin tahu, dan warna dunia.' },
+      { age: '13-19', label: '13–19', theme: 'Masa Cari Suara', desc: 'Menguji batas, identitas, dan mulai tahu apa yang bikin hati bergetar.' },
+      { age: '20-29', label: '20–29', theme: 'Masa Meracik', desc: 'Banyak coba-gagal, membangun arah, dan belajar memilih lingkaran sehat.' },
+      { age: '30-39', label: '30–39', theme: 'Masa Menyaring', desc: 'Lebih selektif pada energi, waktu, dan prioritas hidup.' },
+      { age: '40-49', label: '40–49', theme: 'Masa Berakar', desc: 'Kematangan emosi, kepemimpinan tenang, dan merawat diri tanpa rasa bersalah.' },
+      { age: '50+', label: '50+', theme: 'Masa Mekar Tenang', desc: 'Menikmati kebijaksanaan, cerita hidup, dan kedamaian yang dipilih sendiri.' }
+    ];
+
+    const STORAGE = {
+      theme: 'curhatin_theme',
+      profile: 'curhatin_profile',
+      char: 'curhatin_char',
+      mood: 'curhatin_mood',
+      mode: 'curhatin_mode',
+      chats: 'curhatin_chats',
+      journals: 'curhatin_journals',
+      dzikir: 'curhatin_dzikir',
+      key: 'curhatin_gemini_key',
+      calmAudio: 'curhatin_calm_audio'
+    };
+
+    let state = {
+      theme: localStorage.getItem(STORAGE.theme) || 'day',
+      profile: JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'),
+      char: localStorage.getItem(STORAGE.char) || 'kakak',
+      mood: localStorage.getItem(STORAGE.mood) || 'biasa',
+      mode: localStorage.getItem(STORAGE.mode) || 'dengar',
+      chats: JSON.parse(localStorage.getItem(STORAGE.chats) || '[]'),
+      journals: JSON.parse(localStorage.getItem(STORAGE.journals) || '[]'),
+      dzikir: JSON.parse(localStorage.getItem(STORAGE.dzikir) || '{"phrase":"Astaghfirullah","count":0,"target":33}'),
+      geminiKey: localStorage.getItem(STORAGE.key) || '',
+      calmAudio: localStorage.getItem(STORAGE.calmAudio) !== 'off',
+      zodiacTab: 'daily',
+      groundIdx: 0,
+      breathTimer: null,
+      breathSeconds: 60,
+      isSending: false,
+      lastSummary: ''
+    };
+
+    let voiceState = {
+      recording: false,
+      recognition: null,
+      mediaRecorder: null,
+      mediaStream: null,
+      timerInterval: null,
+      seconds: 0,
+      baseText: ''
+    };
+    let activeTtsIdx = null;
+    let audioCtx = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function applyTheme() {
+      const isNight = state.theme === 'night';
+      document.body.classList.toggle('night-mode', isNight);
+      document.getElementById('themeIcon').textContent = isNight ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isNight ? 'Malam' : 'Siang';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'night' ? 'day' : 'night';
+      localStorage.setItem(STORAGE.theme, state.theme);
+      applyTheme();
+      showToast(state.theme === 'night' ? 'Mode Malam lembut aktif 🌙' : 'Mode Siang cerah aktif ☀️');
+    }
+
+    function initAmbient() {
+      const layer = document.getElementById('ambientLayer');
+      const stickers = ['⭐', '🌙', '✨', '🌸', '🫧'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.className = 'floater';
+        el.textContent = stickers[i % stickers.length];
+        el.style.left = `${(i * 13 + 5) % 92}%`;
+        el.style.top = `${(i * 17 + 8) % 86}%`;
+        el.style.setProperty('--dur', `${7 + (i % 4) * 2}s`);
+        layer.appendChild(el);
+      }
+      for (let i = 0; i < 8; i++) {
+        const f = document.createElement('div');
+        f.className = 'floater firefly';
+        f.style.left = `${(i * 14 + 9) % 90}%`;
+        f.style.top = `${(i * 15 + 10) % 82}%`;
+        f.style.setProperty('--dur', `${5 + (i % 3) * 2}s`);
+        layer.appendChild(f);
+      }
+    }
+
+    function switchPage(page) {
+      if (voiceState.recording) stopVoiceNote();
+      stopTts();
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+      document.body.classList.toggle('zodiac-theme', page === 'zodiak');
+      if (page === 'curhat') renderChat();
+      if (page === 'jurnal') renderJournals();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderProfileBar() {
+      const p = state.profile;
+      const sum = document.getElementById('profileSummary');
+      const sub = document.getElementById('profileSub');
+      if (!p) {
+        sum.textContent = 'Kenalan bentar yuk biar makin nyambung ✨';
+        sub.textContent = 'Isi nama panggilan (opsional), gender & usia.';
+      } else {
+        const namePart = p.name ? `${p.name}` : 'Kamu';
+        sum.textContent = `Hai, ${namePart}!`;
+        sub.textContent = `${p.gender === 'rahasia' ? 'Gender rahasia' : p.gender} • ${p.age} tahun`;
+      }
+    }
+
+    function openProfileModal() {
+      if (state.profile) {
+        document.getElementById('profName').value = state.profile.name || '';
+        document.getElementById('profGender').value = state.profile.gender || 'perempuan';
+        document.getElementById('profAge').value = state.profile.age || '20-29';
+      }
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('open');
+    }
+
+    function saveProfile() {
+      state.profile = {
+        name: document.getElementById('profName').value.trim(),
+        gender: document.getElementById('profGender').value,
+        age: document.getElementById('profAge').value
+      };
+      localStorage.setItem(STORAGE.profile, JSON.stringify(state.profile));
+      renderProfileBar();
+      closeProfileModal();
+      showToast('Profil tersimpan! Obrolan makin sinkron 🌷');
+    }
+
+    function renderMoods() {
+      const grid = document.getElementById('moodGrid');
+      grid.innerHTML = MOODS.map(m => `
+        <button class="mood-sticker ${state.mood === m.id ? 'active' : ''}" type="button" onclick="selectMood('${m.id}')">
+          <span class="emoji">${m.emoji}</span>
+          <span>${m.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMood(id) {
+      state.mood = id;
+      localStorage.setItem(STORAGE.mood, id);
+      renderMoods();
+      const moodObj = MOODS.find(m => m.id === id);
+      document.getElementById('greetingTitle').textContent = `Lagi ${moodObj.label.toLowerCase()} ya? Pelan-pelan ✨`;
+    }
+
+    function renderCharacters() {
+      const grid = document.getElementById('charGrid');
+      grid.innerHTML = Object.values(CHARACTERS).map(c => `
+        <button class="char-card ${state.char === c.id ? 'active' : ''}"
+          style="--char-color:${c.color};--char-bg:${c.bg};--char-acc:'${c.acc}';"
+          type="button" onclick="selectCharacter('${c.id}')">
+          <div class="char-top">
+            <div class="avatar-css">${c.emoji}</div>
+            <div>
+              <div class="char-name">${c.name}</div>
+              <div class="char-role">${c.role}</div>
+            </div>
+          </div>
+        </button>
+      `).join('');
+      const active = CHARACTERS[state.char];
+      document.documentElement.style.setProperty('--accent', active.color);
+      document.documentElement.style.setProperty('--accent-soft', active.bg);
+      document.getElementById('activeCharSub').textContent = `Pendamping: ${active.name}`;
+      document.getElementById('chatHeaderTitle').textContent = `Curhat bareng ${active.name}`;
+    }
+
+    function selectCharacter(id) {
+      state.char = id;
+      localStorage.setItem(STORAGE.char, id);
+      renderCharacters();
+      renderChat();
+      showToast(`Pendamping diganti ke ${CHARACTERS[id].name}`);
+    }
+
+    function refreshFortune() {
+      document.getElementById('dailyFortuneText').textContent =
+        FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+    }
+
+    function renderModes() {
+      document.getElementById('modePills').innerHTML = MODES.map(m => `
+        <button class="mode-chip ${state.mode === m.id ? 'active' : ''}" type="button" onclick="selectMode('${m.id}')">${m.label}</button>
+      `).join('');
+    }
+
+    function selectMode(id) {
+      state.mode = id;
+      localStorage.setItem(STORAGE.mode, id);
+      renderModes();
+    }
+
+    function detectCrisis(text) {
+      return [
+        /bunuh diri/i, /mengakhiri hidup/i, /ingin mati/i, /mau mati/i,
+        /menyakiti diri/i, /self[\s-]?harm/i, /nyayat/i, /loncat/i, /gantung diri/i
+      ].some(r => r.test(text));
+    }
+
+    function getCurrentChatSession() {
+      let session = state.chats.find(c => c.charId === state.char && !c.finished);
+      if (!session) {
+        session = {
+          id: Date.now(),
+          charId: state.char,
+          finished: false,
+          createdAt: new Date().toLocaleString('id-ID'),
+          messages: [{ role: 'ai', text: CHARACTERS[state.char].greeting }]
+        };
+        state.chats.unshift(session);
+        persistChats();
+      }
+      return session;
+    }
+
+    function persistChats() { localStorage.setItem(STORAGE.chats, JSON.stringify(state.chats)); }
+
+    function renderChat(isTyping = false) {
+      const session = getCurrentChatSession();
+      const box = document.getElementById('chatBox');
+      let html = session.messages.map((m, idx) => {
+        const ttsControl = m.role === 'ai'
+          ? `<div class="tts-row"><button class="tts-btn ${activeTtsIdx === idx ? 'speaking' : ''}" type="button" onclick="toggleSpeak(${idx})">${activeTtsIdx === idx ? '⏹️ Stop' : '🔊 Dengar'}</button></div>`
+          : '';
+        return `<div class="bubble ${m.role}">${escapeHtml(m.text)}${ttsControl}</div>`;
+      }).join('');
+      if (isTyping) html += `<div class="bubble typing">${CHARACTERS[state.char].name} sedang mengetik...</div>`;
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Voice Note
+    function formatVoiceTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function toggleVoiceNote() {
+      if (voiceState.recording) stopVoiceNote();
+      else startVoiceNote();
+    }
+
+    async function startVoiceNote() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Browser ini belum mendukung voice note. Coba Chrome ya 🌷');
+        return;
+      }
+      if (navigator.vibrate) try { navigator.vibrate(25); } catch (_) {}
+
+      const input = document.getElementById('chatInput');
+      voiceState.baseText = input.value.trim();
+      voiceState.seconds = 0;
+      document.getElementById('voiceTimer').textContent = '00:00';
+      document.getElementById('voiceStatusBar').classList.add('show');
+      const micBtn = document.getElementById('micBtn');
+      micBtn.classList.add('recording');
+      micBtn.textContent = '⏹️';
+      voiceState.recording = true;
+
+      voiceState.timerInterval = setInterval(() => {
+        voiceState.seconds++;
+        document.getElementById('voiceTimer').textContent = formatVoiceTime(voiceState.seconds);
+      }, 1000);
+
+      try {
+        if (navigator.mediaDevices?.getUserMedia && window.MediaRecorder) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          voiceState.mediaStream = stream;
+          voiceState.mediaRecorder = new MediaRecorder(stream);
+          voiceState.mediaRecorder.start();
+        }
+      } catch (_) {
+        showToast('Izin mikrofon belum aktif. Izinkan di browser ya 🎙️');
+        stopVoiceNote();
+        return;
+      }
+
+      try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'id-ID';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        voiceState.recognition = recognition;
+        recognition.onresult = (event) => {
+          let finalTxt = '', interimTxt = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const t = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalTxt += t + ' ';
+            else interimTxt += t;
+          }
+          input.value = [voiceState.baseText, (finalTxt + interimTxt).trim()].filter(Boolean).join(' ');
+          input.scrollTop = input.scrollHeight;
+        };
+        recognition.onerror = () => stopVoiceNote();
+        recognition.onend = () => { if (voiceState.recording) stopVoiceNote(); };
+        recognition.start();
+      } catch (_) {
+        stopVoiceNote();
+      }
+    }
+
+    function stopVoiceNote() {
+      voiceState.recording = false;
+      clearInterval(voiceState.timerInterval);
+      voiceState.timerInterval = null;
+      try { voiceState.recognition?.stop(); } catch (_) {}
+      voiceState.recognition = null;
+      try { if (voiceState.mediaRecorder?.state !== 'inactive') voiceState.mediaRecorder?.stop(); } catch (_) {}
+      voiceState.mediaRecorder = null;
+      try { voiceState.mediaStream?.getTracks().forEach(t => t.stop()); } catch (_) {}
+      voiceState.mediaStream = null;
+      const micBtn = document.getElementById('micBtn');
+      if (micBtn) { micBtn.classList.remove('recording'); micBtn.textContent = '🎙️'; }
+      document.getElementById('voiceStatusBar')?.classList.remove('show');
+    }
+
+    // Text-to-Speech
+    function stopTts() {
+      if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (_) {}
+      activeTtsIdx = null;
+      renderChat();
+    }
+
+    function toggleSpeak(idx) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser ini belum mendukung baca suara (TTS) 🌷');
+        return;
+      }
+      if (activeTtsIdx === idx) { stopTts(); return; }
+      const msg = getCurrentChatSession().messages[idx];
+      if (!msg || msg.role !== 'ai') return;
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      const utter = new SpeechSynthesisUtterance(msg.text);
+      utter.lang = 'id-ID';
+      utter.rate = 0.96;
+      const idVoice = window.speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith('id'));
+      if (idVoice) utter.voice = idVoice;
+      activeTtsIdx = idx;
+      renderChat();
+      utter.onend = () => { if (activeTtsIdx === idx) { activeTtsIdx = null; renderChat(); } };
+      utter.onerror = () => { activeTtsIdx = null; renderChat(); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function callGeminiWithRetry(payload) {
+      const key = state.geminiKey || '';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+      for (let i = 0; i < 2; i++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) return text.trim();
+          }
+        } catch (_) {}
+        await new Promise(r => setTimeout(r, 800 * (i + 1)));
+      }
+      return null;
+    }
+
+    async function sendChat() {
+      if (voiceState.recording) stopVoiceNote();
+      if (state.isSending) return;
+      const input = document.getElementById('chatInput');
+      const btn = document.getElementById('sendChatBtn');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      const session = getCurrentChatSession();
+      session.messages.push({ role: 'user', text });
+      persistChats();
+      renderChat();
+
+      if (detectCrisis(text)) {
+        session.messages.push({
+          role: 'crisis',
+          text:
+            'Aku berhenti dulu dari mode curhat biasa ya. Kamu nggak sendirian, dan keselamatanmu jauh lebih penting.\n\n' +
+            'Tolong hubungi bantuan darurat sekarang:\n' +
+            '• Darurat medis: 119 atau IGD rumah sakit terdekat\n' +
+            '• Layanan SEJIWA: 119 ext 8\n' +
+            '• Orang terdekat yang kamu percaya (keluarga atau sahabat)'
+        });
+        persistChats();
+        renderChat();
+        return;
+      }
+
+      state.isSending = true;
+      btn.disabled = true;
+      renderChat(true);
+      const reply = await generateCompanionReply(text, session.messages);
+      session.messages.push({ role: 'ai', text: reply });
+      persistChats();
+      state.isSending = false;
+      btn.disabled = false;
+      renderChat(false);
+    }
+
+    async function generateCompanionReply(userText, history) {
+      const char = CHARACTERS[state.char];
+      const modeObj = MODES.find(m => m.id === state.mode);
+      const prof = state.profile
+        ? `Nama panggilan: ${state.profile.name || 'belum diisi'}, gender: ${state.profile.gender}, usia: ${state.profile.age} tahun.`
+        : 'Profil belum diisi.';
+
+      const contents = history
+        .filter(m => m.role === 'user' || m.role === 'ai')
+        .slice(-8)
+        .map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
+
+      const aiText = await callGeminiWithRetry({
+        contents,
+        systemInstruction: {
+          parts: [{
+            text: `${char.prompt} Info user: ${prof} Mode curhat: "${modeObj.label}". Mood: "${state.mood}". Bahasa Indonesia hangat, friendly, tidak kaku.`
+          }]
+        }
+      });
+      if (aiText) return aiText;
+
+      const callName = state.profile?.name ? `${state.profile.name}` : 'kamu';
+      const byChar = {
+        nara: `Dengerin ${callName} bikin hati ikut pelan. Coba tarik napas dan bisikkan "Astaghfirullah" sekali aja. ${modeObj.id === 'solusi' ? 'Langkah kecil apa yang paling ringan buat 10 menit ke depan?' : 'Aku di sini nemenin.'}`,
+        kakak: `Peluk hangat dulu buat ${callName}. Wajar banget ngerasa ${state.mood}. ${modeObj.id === 'solusi' ? 'Kalau kita pecah jadi satu hal kecil, mana yang paling bikin lega?' : 'Sini cerita, pelan-pelan aja.'}`,
+        bestie: `Waduh, valid banget sih ${callName} ngerasa gitu 😭 ${modeObj.id === 'solusi' ? 'Pilih 1 hal yang bisa kamu kontrol hari ini, sisanya biarin dulu.' : 'Sini aku dengerin sampe tuntas.'}`,
+        bijak: `Di balik cerita ${callName} tadi, bagian mana yang paling menyentuh energi atau ketenanganmu hari ini?`,
+        mochi: `Meow~ *elus pelan* ${state.mood} boleh kok, ${callName}. Pelan ya.`,
+        bintang: `Bintang-bintang lagi nyuruh ${callName} rehat bentar. ${modeObj.id === 'solusi' ? 'Cahaya kecilnya ada di langkah pertama yang paling ramah.' : 'Ceritamu aman di langit ini.'}`
+      };
+      return byChar[state.char];
+    }
+
+    function finishCurhat() {
+      const session = getCurrentChatSession();
+      const userMsgs = session.messages.filter(m => m.role === 'user').map(m => m.text);
+      session.finished = true;
+      persistChats();
+
+      const summary = userMsgs.length
+        ? `Kamu sudah berbagi ${userMsgs.length} pesan bersama ${CHARACTERS[state.char].name} dengan mood ${state.mood}. Terima kasih sudah jujur pada perasaanmu.`
+        : 'Kamu sudah menyempatkan berhenti sejenak di Curhatin. Itu langkah yang sangat baik.';
+      const empower = 'Kamu sudah cukup berusaha untuk hari ini, dan kamu berhak beristirahat dengan tenang.';
+      state.lastSummary = `Curhatin — Aku Sudah Lega 🌷\n\n${summary}\n"${empower}"\n\ncreated by Ayunara studio`;
+
+      document.getElementById('summaryCard').style.display = 'block';
+      document.getElementById('summaryText').textContent = summary;
+      document.getElementById('empowerText').textContent = `💛 Penguat hari ini: ${empower}`;
+      showToast('Rangkuman siap disimpan 🌷');
+    }
+
+    function copySummaryText() {
+      if (!state.lastSummary) return;
+      const ta = document.createElement('textarea');
+      ta.value = state.lastSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Teks disalin 📋'); } catch (_) {}
+      ta.remove();
+    }
+
+    function downloadSummaryPng() {
+      const c = document.createElement('canvas');
+      c.width = 720; c.height = 900;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 720, 900);
+      grad.addColorStop(0, '#ffe4ee');
+      grad.addColorStop(0.55, '#ede0ff');
+      grad.addColorStop(1, '#dcf3e7');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 900);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.beginPath();
+      ctx.roundRect(56, 110, 608, 660, 44);
+      ctx.fill();
+
+      ctx.fillStyle = '#43354b';
+      ctx.font = 'bold 42px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Curhatin 🌷', 360, 210);
+
+      ctx.font = 'bold 28px Nunito, sans-serif';
+      ctx.fillStyle = '#d97698';
+      ctx.fillText('Aku Sudah Lega Hari Ini', 360, 265);
+
+      ctx.fillStyle = '#43354b';
+      ctx.font = '24px Nunito, sans-serif';
+      const words = document.getElementById('summaryText').textContent.split(' ');
+      let line = '', y = 350;
+      words.forEach(w => {
+        const test = line + w + ' ';
+        if (ctx.measureText(test).width > 490) { ctx.fillText(line.trim(), 360, y); line = w + ' '; y += 38; }
+        else line = test;
+      });
+      if (line) ctx.fillText(line.trim(), 360, y);
+
+      ctx.fillStyle = '#7c6b88';
+      ctx.font = 'italic 22px Nunito, sans-serif';
+      ctx.fillText('"Kamu sudah cukup berusaha hari ini."', 360, 580);
+
+      ctx.fillStyle = '#9a84a8';
+      ctx.font = 'bold 20px Nunito, sans-serif';
+      ctx.fillText('created by Ayunara studio', 360, 710);
+
+      const a = document.createElement('a');
+      a.download = 'curhatin-aku-sudah-lega.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast('Kartu PNG diunduh 🖼️');
+    }
+
+    function clearCurrentChat() {
+      state.chats = state.chats.filter(c => !(c.charId === state.char && !c.finished));
+      persistChats();
+      document.getElementById('summaryCard').style.display = 'none';
+      renderChat();
+      showToast('Chat dibersihkan');
+    }
+
+    function openHistoryModal() {
+      const list = document.getElementById('historyList');
+      list.innerHTML = !state.chats.length
+        ? '<p class="muted">Belum ada riwayat curhat tersimpan.</p>'
+        : state.chats.map(c => `
+          <div class="entry-item">
+            <strong>${CHARACTERS[c.charId]?.name || 'Teman'}</strong>
+            <div class="muted">${c.createdAt} • ${c.messages.length} pesan</div>
+            <p style="margin:6px 0 0;font-size:0.86rem;">${escapeHtml(c.messages[c.messages.length - 1]?.text || '')}</p>
+          </div>`).join('');
+      document.getElementById('historyModal').classList.add('open');
+    }
+    function closeHistoryModal() { document.getElementById('historyModal').classList.remove('open'); }
+    function clearAllHistory() {
+      state.chats = [];
+      persistChats();
+      document.getElementById('summaryCard').style.display = 'none';
+      renderChat();
+      openHistoryModal();
+      showToast('Semua riwayat curhat dihapus');
+    }
+
+    // Tenang: Chime & Haptic
+    function playChime() {
+      if (!state.calmAudio) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 528;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.95);
+      } catch (_) {}
+    }
+
+    function toggleCalmAudio() {
+      state.calmAudio = !state.calmAudio;
+      localStorage.setItem(STORAGE.calmAudio, state.calmAudio ? 'on' : 'off');
+      document.getElementById('calmAudioBtn').textContent = state.calmAudio ? '🔔 Suara: On' : '🔕 Suara: Off';
+    }
+
+    function toggleBreathing() {
+      if (state.breathTimer) { stopBreathing(); return; }
+      state.breathSeconds = 60;
+      document.getElementById('breathBtn').textContent = 'Jeda';
+      let tick = 0;
+      const circle = document.getElementById('breathCircle');
+      const label = document.getElementById('breathLabel');
+      const timer = document.getElementById('breathTimer');
+      const applyPhase = () => {
+        const mod = tick % 12;
+        circle.classList.remove('inhale', 'hold', 'exhale');
+        if (mod === 0 || mod === 4 || mod === 8) {
+          playChime();
+          if (navigator.vibrate) try { navigator.vibrate(20); } catch (_) {}
+        }
+        if (mod < 4) { circle.classList.add('inhale'); label.textContent = 'Tarik'; }
+        else if (mod < 8) { circle.classList.add('hold'); label.textContent = 'Tahan'; }
+        else { circle.classList.add('exhale'); label.textContent = 'Hembuskan'; }
+        timer.textContent = `${state.breathSeconds}s`;
+      };
+      applyPhase();
+      state.breathTimer = setInterval(() => {
+        tick++; state.breathSeconds--;
+        if (state.breathSeconds <= 0) {
+          stopBreathing();
+          label.textContent = 'Selesai 🌸';
+          timer.textContent = '0s';
+          return;
+        }
+        applyPhase();
+      }, 1000);
+    }
+    function stopBreathing() {
+      clearInterval(state.breathTimer);
+      state.breathTimer = null;
+      document.getElementById('breathBtn').textContent = 'Mulai 1 Menit';
+      document.getElementById('breathCircle').classList.remove('inhale', 'hold', 'exhale');
+      document.getElementById('breathLabel').textContent = 'Siap';
+      document.getElementById('breathTimer').textContent = '60s';
+    }
+
+    function renderGround() {
+      const s = GROUNDING_STEPS[state.groundIdx];
+      document.getElementById('groundStepTitle').textContent = s.title;
+      document.getElementById('groundStepDesc').textContent = s.desc;
+      document.getElementById('groundInput').value = '';
+    }
+    function nextGround() { state.groundIdx = (state.groundIdx + 1) % GROUNDING_STEPS.length; renderGround(); }
+    function prevGround() { state.groundIdx = (state.groundIdx - 1 + GROUNDING_STEPS.length) % GROUNDING_STEPS.length; renderGround(); }
+
+    function selectDzikir(btn) {
+      document.querySelectorAll('[data-dzikir]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.dzikir.phrase = btn.dataset.dzikir;
+      persistDzikir(); renderDzikir();
+    }
+    function tapDzikir() {
+      state.dzikir.count++;
+      if (navigator.vibrate) try { navigator.vibrate(15); } catch (_) {}
+      persistDzikir(); renderDzikir();
+    }
+    function setDzikirTarget(t) { state.dzikir.target = t; persistDzikir(); renderDzikir(); }
+    function resetDzikir() { state.dzikir.count = 0; persistDzikir(); renderDzikir(); }
+    function persistDzikir() { localStorage.setItem(STORAGE.dzikir, JSON.stringify(state.dzikir)); }
+    function renderDzikir() {
+      document.getElementById('dzikirCount').textContent = state.dzikir.count;
+      document.getElementById('dzikirTargetInfo').textContent =
+        `${state.dzikir.phrase} • Target: ${state.dzikir.target}${state.dzikir.count >= state.dzikir.target ? ' ✨ Target tercapai!' : ''}`;
+      document.querySelectorAll('[data-dzikir]').forEach(b => b.classList.toggle('active', b.dataset.dzikir === state.dzikir.phrase));
+    }
+    function nextAffirmation() {
+      document.getElementById('affirmationText').textContent = AFFIRMATIONS[Math.floor(Math.random() * AFFIRMATIONS.length)];
+    }
+
+    // Zodiak Lifetime
+    function getSunSign(month, day) {
+      if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return ZODIAC_DATA[0];
+      if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return ZODIAC_DATA[1];
+      if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return ZODIAC_DATA[2];
+      if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return ZODIAC_DATA[3];
+      if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return ZODIAC_DATA[4];
+      if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return ZODIAC_DATA[5];
+      if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return ZODIAC_DATA[6];
+      if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return ZODIAC_DATA[7];
+      if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return ZODIAC_DATA[8];
+      if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return ZODIAC_DATA[9];
+      if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return ZODIAC_DATA[10];
+      return ZODIAC_DATA[11];
+    }
+    function getUserPhaseKey(age) {
+      if (age <= 12) return '0-12';
+      if (age <= 19) return '13-19';
+      if (age <= 29) return '20-29';
+      if (age <= 39) return '30-39';
+      if (age <= 49) return '40-49';
+      return '50+';
+    }
+    function setZodiacTab(tab) { state.zodiacTab = tab; calcZodiac(); }
+    function calcZodiac() {
+      const val = document.getElementById('birthDate').value || '1998-09-23';
+      const time = document.getElementById('birthTime').value || '08:00';
+      const city = document.getElementById('birthCity').value || 'Indonesia';
+      const [y, m, d] = val.split('-').map(Number);
+      const sign = getSunSign(m, d);
+      const age = Math.max(0, new Date().getFullYear() - y);
+      const activePhase = getUserPhaseKey(age);
+
+      const forecastText = state.zodiacTab === 'daily'
+        ? `Hari ini (${new Date().toLocaleDateString('id-ID')}): Energi lembut untuk ${sign.name}. Jaga ritme tidur, minum air cukup, dan beri jeda 10 menit tanpa layar.`
+        : `Minggu ini: Waktu yang pas buat ${sign.name} merapikan satu rencana kecil dan mengapresiasi progres yang sudah jalan.`;
+
+      const phasesHtml = LIFE_PHASES.map(p => `
+        <div class="entry-item ${p.age === activePhase ? 'highlight' : ''}">
+          <strong>${p.label} thn — ${p.theme} ${p.age === activePhase ? '✨ Fase kamu' : ''}</strong>
+          <div class="muted" style="margin-top:3px;">${p.desc}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('zodiacResult').innerHTML = `
+        <h3>${sign.emoji} ${sign.name} <span class="muted" style="font-size:0.82rem;">(${sign.range})</span></h3>
+        <p class="muted" style="margin-top:4px;">Lahir ${escapeHtml(city)} • ${escapeHtml(time)} • Usia ~${age} thn</p>
+        <p style="margin:10px 0 6px;"><strong>Sifat:</strong> ${sign.traits}</p>
+        <p style="margin:0 0 6px;"><strong>Kekuatan:</strong> ${sign.strength}</p>
+        <p style="margin:0 0 12px;"><strong>Tantangan:</strong> ${sign.challenge}</p>
+        <div class="chip-row" style="margin-bottom:8px;">
+          <button class="mode-chip ${state.zodiacTab === 'daily' ? 'active' : ''}" type="button" onclick="setZodiacTab('daily')">Harian</button>
+          <button class="mode-chip ${state.zodiacTab === 'weekly' ? 'active' : ''}" type="button" onclick="setZodiacTab('weekly')">Mingguan</button>
+        </div>
+        <div class="soft-note" style="margin-bottom:12px;">${forecastText}</div>
+        <h4 style="margin-bottom:8px;">Fase Hidup Lifetime</h4>
+        <div class="stack">${phasesHtml}</div>
+      `;
+    }
+    function initCompatSelects() {
+      const opts = ZODIAC_DATA.map((z, i) => `<option value="${i}">${z.emoji} ${z.name}</option>`).join('');
+      document.getElementById('compatA').innerHTML = opts;
+      document.getElementById('compatB').innerHTML = opts;
+      document.getElementById('compatB').selectedIndex = 2;
+    }
+    function calcCompat() {
+      const a = ZODIAC_DATA[document.getElementById('compatA').value];
+      const b = ZODIAC_DATA[document.getElementById('compatB').value];
+      const score = 68 + ((a.name.length * 7 + b.name.length * 5) % 28);
+      document.getElementById('compatResult').textContent =
+        `${a.emoji} ${a.name} + ${b.emoji} ${b.name} — Vibe cocok ${score}% (hiburan): saling melengkapi asal komunikasi jujur dan nggak saling tebak pikiran.`;
+    }
+
+    // Jurnal + Export
+    function saveJournal() {
+      const entry = {
+        id: Date.now(),
+        date: new Date().toLocaleString('id-ID'),
+        mood: document.getElementById('journalMood').value,
+        g1: document.getElementById('gratitude1').value.trim(),
+        g2: document.getElementById('gratitude2').value.trim(),
+        g3: document.getElementById('gratitude3').value.trim(),
+        letter: document.getElementById('letterToSelf').value.trim()
+      };
+      if (!entry.g1 && !entry.g2 && !entry.g3 && !entry.letter) { showToast('Isi minimal satu kolom dulu ya 🌷'); return; }
+      state.journals.unshift(entry);
+      localStorage.setItem(STORAGE.journals, JSON.stringify(state.journals));
+      ['gratitude1', 'gratitude2', 'gratitude3', 'letterToSelf'].forEach(id => document.getElementById(id).value = '');
+      renderJournals();
+      showToast('Jurnal tersimpan privat 📓');
+    }
+    function deleteJournal(id) {
+      state.journals = state.journals.filter(j => j.id !== id);
+      localStorage.setItem(STORAGE.journals, JSON.stringify(state.journals));
+      renderJournals();
+    }
+    function clearJournals() {
+      state.journals = [];
+      localStorage.setItem(STORAGE.journals, '[]');
+      renderJournals();
+      showToast('Semua jurnal dihapus');
+    }
+    function exportJournals(fmt) {
+      if (!state.journals.length) { showToast('Belum ada jurnal untuk diekspor.'); return; }
+      const content = fmt === 'json'
+        ? JSON.stringify(state.journals, null, 2)
+        : state.journals.map(j => `[${j.date}] ${j.mood}\n- ${[j.g1, j.g2, j.g3].filter(Boolean).join('\n- ')}\nSurat: ${j.letter || '-'}\n`).join('\n---\n');
+      const blob = new Blob([content], { type: fmt === 'json' ? 'application/json' : 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `jurnal-curhatin.${fmt}`;
+      a.click();
+      showToast(`Jurnal diekspor ke .${fmt.toUpperCase()}`);
+    }
+    function renderJournals() {
+      const list = document.getElementById('journalList');
+      list.innerHTML = !state.journals.length
+        ? '<p class="muted">Belum ada jurnal tersimpan.</p>'
+        : state.journals.map(j => `
+          <div class="entry-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${escapeHtml(j.mood)}</strong>
+              <button class="pill-btn small secondary" type="button" onclick="deleteJournal(${j.id})">Hapus</button>
+            </div>
+            <div class="muted" style="font-size:0.75rem;">${j.date}</div>
+            <ul style="margin:6px 0;padding-left:18px;font-size:0.86rem;">
+              ${[j.g1, j.g2, j.g3].filter(Boolean).map(g => `<li>${escapeHtml(g)}</li>`).join('')}
+            </ul>
+            ${j.letter ? `<p style="margin:4px 0 0;font-size:0.88rem;font-style:italic;">"${escapeHtml(j.letter)}"</p>` : ''}
+          </div>`).join('');
+    }
+
+    // API Key Modal
+    function openKeyModal() {
+      document.getElementById('geminiKeyInput').value = state.geminiKey;
+      document.getElementById('keyModal').classList.add('open');
+    }
+    function closeKeyModal() { document.getElementById('keyModal').classList.remove('open'); }
+    function saveGeminiKey() {
+      state.geminiKey = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem(STORAGE.key, state.geminiKey);
+      closeKeyModal();
+      showToast('Gemini API Key disimpan');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    document.getElementById('chatInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+    });
+
+    window.onload = function () {
+      applyTheme();
+      initAmbient();
+      renderProfileBar();
+      renderMoods();
+      renderCharacters();
+      renderModes();
+      refreshFortune();
+      document.getElementById('calmAudioBtn').textContent = state.calmAudio ? '🔔 Suara: On' : '🔕 Suara: Off';
+      renderGround();
+      renderDzikir();
+      nextAffirmation();
+      initCompatSelects();
+      calcZodiac();
+      renderChat();
+      renderJournals();
+    };
+  
+    function openUpgradeModal(){ document.getElementById('upgradeModal').classList.add('open'); }
+    function closeUpgradeModal(){ document.getElementById('upgradeModal').classList.remove('open'); }
+    function copyUpgradeInfo(){
+      const teks='Upgrade 5k Curhatin — QRIS atas nama tool_ai, nominal Rp5.000. Sesudah bayar, kirim bukti transfer ke WhatsApp admin 6282338630260.';
+      if(navigator.clipboard){ navigator.clipboard.writeText(teks).then(()=>showToast('Info pembayaran tersalin 💗')); }
+      else { showToast(teks); }
+    }
+
+    const SUPPORTER_CODES=['CURHAT5K','AYUNARA5K','LEGA5000'];
+    function refreshSupporterStatus(){
+      const el=document.getElementById('supporterStatus'); if(!el) return;
+      el.textContent = localStorage.getItem('curhatin_supporter5k')==='1' ? 'Supporter 5k aktif di perangkat ini 💗' : '';
+    }
+    function activateSupporter(){
+      const code=(document.getElementById('activationCode').value||'').trim().toUpperCase();
+      if(SUPPORTER_CODES.includes(code)){
+        localStorage.setItem('curhatin_supporter5k','1');
+        refreshSupporterStatus(); showToast('Supporter 5k aktif 💗');
+      } else { showToast('Kodenya belum cocok, cek lagi ya'); }
+    }
+    refreshSupporterStatus();
+</script>
+</body>
+</html>
