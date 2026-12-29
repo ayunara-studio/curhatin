@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Curhatin — Teman Curhat Cute & Zodiak Lifetime</title>
+  <title>Curhatin — Teman Curhat Cute &amp; Zodiak Lifetime</title>
   <meta name="description" content="Curhatin: teman curhat cute, refleksi diri, latihan tenang, jurnal privat, dan zodiak lifetime hiburan." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -177,7 +177,7 @@
       background: var(--card);
       color: var(--ink);
       border-radius: var(--radius-pill);
-      padding: 8px 12px;
+      padding: 8px 11px;
       font-family: 'Nunito', sans-serif;
       font-size: 0.78rem;
       font-weight: 800;
@@ -186,7 +186,7 @@
       box-shadow: var(--shadow);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: transform 0.15s ease;
     }
     .icon-pill-btn:active { transform: scale(0.95); }
@@ -292,6 +292,7 @@
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--char-color, var(--accent)) 24%, transparent);
       transform: translateY(-2px);
     }
+    .char-card.locked { opacity: 0.8; position: relative; }
     .char-top { display: flex; align-items: center; gap: 9px; }
     .avatar-css {
       width: 44px;
@@ -544,6 +545,7 @@
       justify-content: center;
       padding: 16px;
       z-index: 50;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
@@ -555,6 +557,8 @@
       border-radius: 30px;
       padding: 20px;
       box-shadow: var(--shadow);
+      max-height: 92dvh;
+      overflow-y: auto;
     }
 
     .toast {
@@ -571,7 +575,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 60;
+      z-index: 95;
       box-shadow: var(--shadow);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -599,7 +603,151 @@
       opacity: 0.85;
     }
 
-    /* === Fluffy 3D cute override (29 Des 2026) === */
+    /* === Fluffy 3D cute override === */
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,194,214,.75), transparent 34%),
+        radial-gradient(circle at 88% 14%, rgba(216,196,255,.8), transparent 36%),
+        radial-gradient(circle at 50% 96%, rgba(190,234,210,.75), transparent 42%),
+        var(--bg-base);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image: radial-gradient(rgba(224,127,160,.16) 2px, transparent 2.4px);
+      background-size: 26px 26px;
+    }
+    .app-shell { position:relative; z-index:1; }
+    .card, .modal-card {
+      border-radius: 38px;
+      border: 2px solid rgba(255,255,255,.85);
+      background: linear-gradient(160deg, rgba(255,255,255,.96), var(--card));
+      box-shadow:
+        inset 0 3px 0 rgba(255,255,255,.95),
+        inset 0 -8px 16px rgba(224,127,160,.10),
+        0 18px 34px rgba(146,96,140,.18),
+        0 5px 0 rgba(224,127,160,.14);
+    }
+    body.night-mode .card, body.night-mode .modal-card,
+    body.zodiac-theme .card, body.zodiac-theme .modal-card {
+      border-color: rgba(255,255,255,.16);
+      background: linear-gradient(160deg, rgba(255,255,255,.10), var(--card));
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.16), inset 0 -8px 16px rgba(0,0,0,.18), 0 18px 34px rgba(0,0,0,.38);
+    }
+    .brand-badge {
+      border-radius: 22px;
+      background: radial-gradient(circle at 32% 26%, #fff, #ffc3d6 48%, #e7a6c4);
+      box-shadow: inset 0 4px 6px rgba(255,255,255,.9), inset 0 -7px 12px rgba(196,90,130,.35), 0 10px 18px rgba(196,90,130,.28);
+      transform: rotate(-4deg);
+    }
+    .brand-title { letter-spacing:.2px; text-shadow: 0 2px 0 rgba(255,194,214,.55); }
+    .pill-btn {
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f2a7c0, var(--accent) 58%, #cf6f93);
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.65), inset 0 -5px 0 rgba(150,55,90,.28), 0 10px 20px rgba(224,127,160,.38), 0 4px 0 #b95d82;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .pill-btn:active { transform: translateY(3px) scale(.98); box-shadow: inset 0 3px 0 rgba(255,255,255,.5), 0 4px 10px rgba(224,127,160,.3), 0 1px 0 #b95d82; }
+    .pill-btn.secondary, .icon-pill-btn, .mode-chip {
+      background: linear-gradient(180deg, #fff, var(--input-bg));
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.95), inset 0 -4px 0 rgba(196,152,184,.22), 0 8px 16px rgba(146,96,140,.14), 0 3px 0 rgba(196,152,184,.35);
+    }
+    body.night-mode .pill-btn.secondary, body.night-mode .icon-pill-btn, body.night-mode .mode-chip,
+    body.zodiac-theme .pill-btn.secondary, body.zodiac-theme .icon-pill-btn, body.zodiac-theme .mode-chip {
+      background: linear-gradient(180deg, rgba(255,255,255,.14), var(--input-bg));
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 6px 14px rgba(0,0,0,.25);
+    }
+    .mood-sticker, .char-card {
+      border-radius: 30px;
+      background: linear-gradient(165deg, #fff, var(--input-bg));
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.95), inset 0 -7px 13px rgba(224,127,160,.10), 0 12px 22px rgba(146,96,140,.15), 0 4px 0 rgba(196,152,184,.28);
+      transition: transform .15s ease;
+    }
+    body.night-mode .mood-sticker, body.night-mode .char-card,
+    body.zodiac-theme .mood-sticker, body.zodiac-theme .char-card {
+      background: linear-gradient(165deg, rgba(255,255,255,.12), var(--input-bg));
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.15), 0 10px 20px rgba(0,0,0,.25);
+    }
+    .mood-sticker:active, .char-card:active { transform: scale(.96); }
+    .mood-sticker.active, .char-card.active {
+      background: linear-gradient(165deg, #fff0f5, var(--accent-soft));
+      box-shadow: inset 0 3px 0 #fff, 0 0 0 3px rgba(224,127,160,.35), 0 14px 24px rgba(224,127,160,.25);
+      transform: translateY(-2px);
+    }
+    .avatar-css {
+      border-radius: 20px;
+      box-shadow: inset 0 4px 6px rgba(255,255,255,.9), inset 0 -7px 12px rgba(120,70,110,.20), 0 10px 16px rgba(146,96,140,.22);
+    }
+    .bubble {
+      border-radius: 28px;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.75), 0 10px 20px rgba(146,96,140,.16);
+    }
+    .bubble.user { background: linear-gradient(160deg, #f2a7c0, var(--accent)); border-bottom-right-radius: 10px; }
+    .bubble.ai { border-bottom-left-radius: 10px; }
+    .bottom-nav {
+      border-radius: 40px;
+      border: 2px solid rgba(255,255,255,.8);
+      background: linear-gradient(180deg, rgba(255,255,255,.94), var(--card));
+      box-shadow: inset 0 3px 0 #fff, 0 20px 38px rgba(146,96,140,.28), 0 5px 0 rgba(224,127,160,.18);
+    }
+    body.night-mode .bottom-nav, body.zodiac-theme .bottom-nav {
+      border-color: rgba(255,255,255,.16);
+      background: linear-gradient(180deg, rgba(50,36,72,.92), var(--card));
+    }
+    .nav-btn { border-radius: 30px; }
+    .nav-btn.active {
+      background: linear-gradient(180deg, #f6b8cd, var(--accent));
+      color:#fff;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.6), 0 8px 16px rgba(224,127,160,.4);
+    }
+    input, textarea, select {
+      border-radius: 22px !important;
+      box-shadow: inset 0 3px 7px rgba(146,96,140,.14), inset 0 -2px 0 rgba(255,255,255,.9);
+    }
+    .soft-note {
+      border-radius: 30px;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,.8), 0 12px 22px rgba(146,96,140,.13);
+    }
+
+    /* Auth Gate & Premium Badges */
+    .auth-gate {
+      position: fixed; inset: 0; z-index: 80;
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,194,214,.85), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(216,196,255,.88), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(190,234,210,.82), transparent 44%),
+        var(--bg-base);
+      backdrop-filter: blur(8px);
+    }
+    .auth-gate.open { display: flex; }
+    .auth-card {
+      width: 100%; max-width: 420px;
+      border-radius: 36px; padding: 24px 20px;
+      border: 2px solid rgba(255,255,255,.9);
+      background: linear-gradient(160deg, rgba(255,255,255,.96), var(--card));
+      box-shadow: 0 20px 44px rgba(146,96,140,.22);
+    }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0;
+    }
+    .lock-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 0.68rem; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px;
+      background: #ffe8f0; color: #b74c71; margin-left: 4px;
+    }
+    .qris-box {
+      background: #fff;
+      color: #3c3244;
+      border-radius: 22px;
+      padding: 14px;
+      max-width: 280px;
+      margin: 0 auto;
+      border: 2px solid rgba(224,127,160,.25);
+      box-shadow: 0 10px 24px rgba(146,96,140,.14);
+    }
+/* === Fluffy 3D cute override (29 Des 2026) === */
     body {
       background:
         radial-gradient(circle at 12% 8%, rgba(255,194,214,.75), transparent 34%),
@@ -698,6 +846,49 @@
   <div class="ambient-layer" id="ambientLayer"></div>
   <div class="toast" id="toast"></div>
 
+  <!-- Auth Gate (Daftar Baru / Masuk) -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div style="text-align:center;">
+        <div class="brand-badge" style="margin:0 auto 10px;">🌷</div>
+        <h2 class="brand-title">Curhatin</h2>
+        <p class="muted" style="margin-top:4px;">Teman curhat cute &amp; zodiak lifetime hiburan.</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="mode-chip active" id="tabLoginBtn" type="button" onclick="switchAuthTab('login')">Masuk</button>
+        <button class="mode-chip" id="tabRegBtn" type="button" onclick="switchAuthTab('register')">Daftar Baru</button>
+      </div>
+      <div class="stack" id="authLoginForm">
+        <input id="loginEmail" type="email" placeholder="Email kamu" />
+        <input id="loginPass" type="password" placeholder="Password" />
+        <button class="pill-btn" type="button" onclick="doLogin()">Masuk ke Curhatin</button>
+      </div>
+      <div class="stack" id="authRegForm" style="display:none;">
+        <input id="regName" placeholder="Nama panggilan" />
+        <input id="regEmail" type="email" placeholder="Email kamu" />
+        <input id="regPass" type="password" placeholder="Buat password (min. 4 karakter)" />
+        <div class="row-2">
+          <select id="regGender">
+            <option value="perempuan">Perempuan</option>
+            <option value="laki-laki">Laki-laki</option>
+            <option value="rahasia">Rahasia</option>
+          </select>
+          <select id="regAge">
+            <option value="13-19">13–19 thn</option>
+            <option value="20-29" selected>20–29 thn</option>
+            <option value="30-39">30–39 thn</option>
+            <option value="40-49">40–49 thn</option>
+            <option value="50+">50+ thn</option>
+          </select>
+        </div>
+        <button class="pill-btn" type="button" onclick="doRegister()">Daftar &amp; Mulai</button>
+      </div>
+      <p class="muted" style="text-align:center;font-size:0.74rem;margin:12px 0 0;">
+        Akun tersimpan privat di perangkatmu (localStorage).
+      </p>
+    </div>
+  </div>
+
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
@@ -708,10 +899,12 @@
         </div>
       </div>
       <div class="top-actions">
+        <button class="icon-pill-btn" id="upgradeTopBtn" type="button" onclick="openUpgradeModal()">🌷 5k</button>
         <button class="icon-pill-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Ganti mode siang atau malam">
-          <span id="themeIcon">☀️</span> <span id="themeLabel">Siang</span>
+          <span id="themeIcon">☀️</span>
         </button>
         <button class="icon-pill-btn" id="openKeyBtn" type="button" onclick="openKeyModal()" aria-label="Pengaturan API Gemini">⚙️</button>
+        <button class="icon-pill-btn" id="logoutBtn" type="button" onclick="doLogout()" title="Keluar / Ganti Akun">🚪</button>
       </div>
     </header>
 
@@ -743,7 +936,7 @@
 
       <div class="card" style="text-align:center;">
         <h3>🌷 Upgrade 5k</h3>
-        <p class="muted" style="margin:6px 0 12px;">Dukung Curhatin tetap hidup dan berkembang, cukup Rp5.000 lewat QRIS.</p>
+        <p class="muted" style="margin:6px 0 12px;">Dukung Curhatin tetap hidup &amp; buka Voice Note, TTS, 6 karakter, Zodiak Mingguan, Export Jurnal, dan Kartu PNG.</p>
         <button class="pill-btn" style="width:100%;" type="button" onclick="openUpgradeModal()">💗 Upgrade 5k via QRIS</button>
       </div>
 
@@ -755,12 +948,11 @@
 
     <!-- 2. CURHAT -->
     <section class="page" id="page-curhat">
-      <!-- Onboarding singkat sebelum chat -->
       <div class="card" id="profileBar">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div>
             <strong id="profileSummary">Kenalan bentar yuk biar makin nyambung ✨</strong>
-            <div class="muted" id="profileSub" style="font-size:0.78rem;">Nama panggilan (opsional), gender & usia.</div>
+            <div class="muted" id="profileSub" style="font-size:0.78rem;">Nama panggilan (opsional), gender &amp; usia.</div>
           </div>
           <button class="pill-btn small secondary" type="button" onclick="openProfileModal()">Ubah</button>
         </div>
@@ -797,7 +989,7 @@
         <p id="summaryText" style="margin:8px 0;line-height:1.55;"></p>
         <div class="soft-note" id="empowerText" style="font-weight:700;margin-bottom:10px;"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="pill-btn small" type="button" onclick="downloadSummaryPng()">🖼️ Unduh Kartu PNG</button>
+          <button class="pill-btn small" type="button" onclick="downloadSummaryPng()">🖼️ Unduh Kartu PNG <span class="lock-badge js-lock">🔒</span></button>
           <button class="pill-btn small secondary" type="button" onclick="copySummaryText()">📋 Salin Teks</button>
         </div>
       </div>
@@ -865,7 +1057,7 @@
     <section class="page" id="page-zodiak">
       <div class="card">
         <h3>🌌 Zodiak Lifetime</h3>
-        <p class="muted" style="margin-top:4px;">Label hiburan & refleksi — bukan ramalan pasti.</p>
+        <p class="muted" style="margin-top:4px;">Label hiburan &amp; refleksi — bukan ramalan pasti.</p>
         <div class="stack" style="margin-top:10px;">
           <div class="row-2">
             <div>
@@ -898,7 +1090,7 @@
       </div>
 
       <div class="soft-note">
-        <strong>Catatan hiburan:</strong> Zodiak lifetime di Curhatin murni hiburan & refleksi naratif, bukan ramalan pasti dan bukan pengganti konsultasi profesional.
+        <strong>Catatan hiburan:</strong> Zodiak lifetime di Curhatin murni hiburan &amp; refleksi naratif, bukan ramalan pasti dan bukan pengganti konsultasi profesional.
       </div>
     </section>
 
@@ -927,8 +1119,8 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
           <h3>Entri Tersimpan</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="pill-btn small secondary" type="button" onclick="exportJournals('txt')">.TXT</button>
-            <button class="pill-btn small secondary" type="button" onclick="exportJournals('json')">.JSON</button>
+            <button class="pill-btn small secondary" type="button" onclick="exportJournals('txt')">.TXT <span class="lock-badge js-lock">🔒</span></button>
+            <button class="pill-btn small secondary" type="button" onclick="exportJournals('json')">.JSON <span class="lock-badge js-lock">🔒</span></button>
             <button class="pill-btn small danger" type="button" onclick="clearJournals()">Hapus</button>
           </div>
         </div>
@@ -946,21 +1138,30 @@
     <button class="nav-btn" data-page="jurnal" onclick="switchPage('jurnal')"><span class="ico">📓</span>Jurnal</button>
   </nav>
 
-
   <!-- Modal Upgrade 5k -->
   <div class="modal-backdrop" id="upgradeModal">
     <div class="modal-card" style="text-align:center;">
       <h3>🌷 Upgrade 5k Curhatin</h3>
-      <p class="muted" style="margin:6px 0 12px;">Scan QRIS ini dari e-wallet atau m-banking apa pun. Nominalnya sudah terkunci Rp5.000.</p>
-      <img src="./qris-tool-ai.png" alt="QRIS tool_ai Rp5.000" style="width:100%;max-width:340px;border-radius:18px;display:block;margin:0 auto;" />
-      <p style="margin:12px 0 2px;font-weight:800;">tool_ai</p><p class="muted" style="margin:0 0 8px;">QRIS Rp5.000</p><p class="muted" style="margin:12px 0;font-size:0.85rem;">Sesudah bayar, kirim bukti transfernya ke WhatsApp admin ya, biar upgrade-nya dibantu aktifkan.</p>
+      <p class="muted" style="margin:6px 0 12px;">Scan QRIS ini dari e-wallet atau m-banking apa pun. Nominalnya <strong>Rp5.000</strong>.</p>
+      <div class="qris-box">
+        <div style="font-weight:800;font-size:0.98rem;">tool_ai</div>
+        <div style="font-size:0.75rem;color:#7c6b88;margin-bottom:8px;">QRIS ShopeePay • Rp5.000</div>
+        <img id="qrisImg"
+             src="./qris-tool-ai.png"
+             alt="QRIS Upgrade 5k Curhatin atas nama tool_ai"
+             style="width:100%;max-width:240px;border-radius:14px;display:block;margin:0 auto;border:1px solid #f0e3ea;" />
+        <div style="margin-top:8px;font-family:'Fredoka',sans-serif;font-size:1.15rem;color:#e05a47;font-weight:700;">Rp5.000</div>
+      </div>
+      <p class="muted" style="margin:12px 0;font-size:0.84rem;">Sesudah bayar, kirim bukti transfernya ke WhatsApp admin ya, biar dibantu aktifkan.</p>
       <button class="pill-btn small secondary" style="width:100%;margin-bottom:8px;" type="button" onclick="copyUpgradeInfo()">📋 Salin info pembayaran</button>
-      <a class="pill-btn" style="width:100%;display:block;text-decoration:none;box-sizing:border-box;" href="https://wa.me/6282338630260?text=Halo%20admin%2C%20aku%20sudah%20bayar%20Upgrade%205k%20Curhatin%20via%20QRIS.%20Ini%20bukti%20transfernya%20ya." target="_blank" rel="noopener">💬 Kirim bukti ke WhatsApp</a>
-      <div style="margin-top:14px;text-align:left;">
-        <label for="activationCode" style="font-weight:800;font-size:0.88rem;">Kode aktivasi Supporter 5k</label>
-        <input id="activationCode" type="text" placeholder="Masukkan kode dari admin" style="width:100%;box-sizing:border-box;margin:8px 0;padding:12px 14px;border:2px solid var(--border);background:var(--input-bg);color:var(--ink);" />
-        <button class="pill-btn small" style="width:100%;" type="button" onclick="activateSupporter()">Aktifkan Supporter 5k</button>
-        <p id="supporterStatus" class="muted" style="margin:8px 0 0;font-size:0.82rem;text-align:center;"></p>
+      <a class="pill-btn" style="width:100%;display:block;text-decoration:none;box-sizing:border-box;" href="https://wa.me/6282338630260?text=Halo%20admin%2C%20aku%20sudah%20bayar%20Upgrade%205k%20Curhatin%20via%20QRIS%20atas%20nama%20tool_ai.%20Ini%20bukti%20transfernya%20ya." target="_blank" rel="noopener">💬 Kirim bukti ke WhatsApp</a>
+      <div style="margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--border);text-align:left;">
+        <div class="muted" style="font-size:0.78rem;margin-bottom:6px;font-weight:700;">Sudah punya kode aktivasi dari admin?</div>
+        <div style="display:flex;gap:8px;">
+          <input id="activationCodeInput" placeholder="Contoh: CURHAT5K" style="text-transform:uppercase;" />
+          <button class="pill-btn small" type="button" onclick="activateSupporter()">Aktifkan</button>
+        </div>
+        <div id="supporterStatusMsg" class="muted" style="font-size:0.76rem;margin-top:6px;"></div>
       </div>
       <button class="pill-btn small secondary" style="margin-top:12px;width:100%;" type="button" onclick="closeUpgradeModal()">Tutup</button>
     </div>
@@ -1125,6 +1326,9 @@
       { age: '50+', label: '50+', theme: 'Masa Mekar Tenang', desc: 'Menikmati kebijaksanaan, cerita hidup, dan kedamaian yang dipilih sendiri.' }
     ];
 
+    const FREE_CHARS = ['kakak', 'bestie'];
+    const ACTIVATION_CODES = ['CURHAT5K', 'AYUNARA5K', 'LEGA5000'];
+
     const STORAGE = {
       theme: 'curhatin_theme',
       profile: 'curhatin_profile',
@@ -1135,7 +1339,10 @@
       journals: 'curhatin_journals',
       dzikir: 'curhatin_dzikir',
       key: 'curhatin_gemini_key',
-      calmAudio: 'curhatin_calm_audio'
+      calmAudio: 'curhatin_calm_audio',
+      users: 'curhatin_users',
+      session: 'curhatin_session',
+      supporter: 'curhatin_supporter'
     };
 
     let state = {
@@ -1154,7 +1361,10 @@
       breathTimer: null,
       breathSeconds: 60,
       isSending: false,
-      lastSummary: ''
+      lastSummary: '',
+      users: JSON.parse(localStorage.getItem(STORAGE.users) || '[]'),
+      session: JSON.parse(localStorage.getItem(STORAGE.session) || 'null'),
+      supporter: localStorage.getItem(STORAGE.supporter) === '1'
     };
 
     let voiceState = {
@@ -1180,7 +1390,6 @@
       const isNight = state.theme === 'night';
       document.body.classList.toggle('night-mode', isNight);
       document.getElementById('themeIcon').textContent = isNight ? '🌙' : '☀️';
-      document.getElementById('themeLabel').textContent = isNight ? 'Malam' : 'Siang';
     }
 
     function toggleTheme() {
@@ -1214,7 +1423,7 @@
 
     function switchPage(page) {
       if (voiceState.recording) stopVoiceNote();
-      stopTts();
+      stopTts(false);
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById(`page-${page}`).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
@@ -1246,11 +1455,7 @@
       }
       document.getElementById('profileModal').classList.add('open');
     }
-
-    function closeProfileModal() {
-      document.getElementById('profileModal').classList.remove('open');
-    }
-
+    function closeProfileModal() { document.getElementById('profileModal').classList.remove('open'); }
     function saveProfile() {
       state.profile = {
         name: document.getElementById('profName').value.trim(),
@@ -1264,15 +1469,13 @@
     }
 
     function renderMoods() {
-      const grid = document.getElementById('moodGrid');
-      grid.innerHTML = MOODS.map(m => `
+      document.getElementById('moodGrid').innerHTML = MOODS.map(m => `
         <button class="mood-sticker ${state.mood === m.id ? 'active' : ''}" type="button" onclick="selectMood('${m.id}')">
           <span class="emoji">${m.emoji}</span>
           <span>${m.label}</span>
         </button>
       `).join('');
     }
-
     function selectMood(id) {
       state.mood = id;
       localStorage.setItem(STORAGE.mood, id);
@@ -1283,19 +1486,21 @@
 
     function renderCharacters() {
       const grid = document.getElementById('charGrid');
-      grid.innerHTML = Object.values(CHARACTERS).map(c => `
-        <button class="char-card ${state.char === c.id ? 'active' : ''}"
+      grid.innerHTML = Object.values(CHARACTERS).map(c => {
+        const locked = !state.supporter && !FREE_CHARS.includes(c.id);
+        return `
+        <button class="char-card ${state.char === c.id ? 'active' : ''} ${locked ? 'locked' : ''}"
           style="--char-color:${c.color};--char-bg:${c.bg};--char-acc:'${c.acc}';"
           type="button" onclick="selectCharacter('${c.id}')">
           <div class="char-top">
             <div class="avatar-css">${c.emoji}</div>
             <div>
-              <div class="char-name">${c.name}</div>
+              <div class="char-name">${c.name}${locked ? ' <span class="lock-badge">5k</span>' : ''}</div>
               <div class="char-role">${c.role}</div>
             </div>
           </div>
-        </button>
-      `).join('');
+        </button>`;
+      }).join('');
       const active = CHARACTERS[state.char];
       document.documentElement.style.setProperty('--accent', active.color);
       document.documentElement.style.setProperty('--accent-soft', active.bg);
@@ -1304,6 +1509,11 @@
     }
 
     function selectCharacter(id) {
+      if (!state.supporter && !FREE_CHARS.includes(id)) {
+        openUpgradeModal();
+        showToast('Karakter ini khusus Supporter 5k 🌷');
+        return;
+      }
       state.char = id;
       localStorage.setItem(STORAGE.char, id);
       renderCharacters();
@@ -1321,7 +1531,6 @@
         <button class="mode-chip ${state.mode === m.id ? 'active' : ''}" type="button" onclick="selectMode('${m.id}')">${m.label}</button>
       `).join('');
     }
-
     function selectMode(id) {
       state.mode = id;
       localStorage.setItem(STORAGE.mode, id);
@@ -1350,7 +1559,6 @@
       }
       return session;
     }
-
     function persistChats() { localStorage.setItem(STORAGE.chats, JSON.stringify(state.chats)); }
 
     function renderChat(isTyping = false) {
@@ -1371,12 +1579,15 @@
     function formatVoiceTime(sec) {
       return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
-
     function toggleVoiceNote() {
+      if (!state.supporter) {
+        openUpgradeModal();
+        showToast('Voice Note khusus Supporter 5k 🎙️');
+        return;
+      }
       if (voiceState.recording) stopVoiceNote();
       else startVoiceNote();
     }
-
     async function startVoiceNote() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
@@ -1436,7 +1647,6 @@
         stopVoiceNote();
       }
     }
-
     function stopVoiceNote() {
       voiceState.recording = false;
       clearInterval(voiceState.timerInterval);
@@ -1453,13 +1663,17 @@
     }
 
     // Text-to-Speech
-    function stopTts() {
+    function stopTts(doRender = true) {
       if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (_) {}
       activeTtsIdx = null;
-      renderChat();
+      if (doRender) renderChat();
     }
-
     function toggleSpeak(idx) {
+      if (!state.supporter) {
+        openUpgradeModal();
+        showToast('Balasan suara (TTS) khusus Supporter 5k 🔊');
+        return;
+      }
       if (!('speechSynthesis' in window)) {
         showToast('Browser ini belum mendukung baca suara (TTS) 🌷');
         return;
@@ -1604,6 +1818,11 @@
     }
 
     function downloadSummaryPng() {
+      if (!state.supporter) {
+        openUpgradeModal();
+        showToast('Unduh Kartu PNG khusus Supporter 5k 🖼️');
+        return;
+      }
       const c = document.createElement('canvas');
       c.width = 720; c.height = 900;
       const ctx = c.getContext('2d');
@@ -1701,13 +1920,11 @@
         osc.stop(audioCtx.currentTime + 0.95);
       } catch (_) {}
     }
-
     function toggleCalmAudio() {
       state.calmAudio = !state.calmAudio;
       localStorage.setItem(STORAGE.calmAudio, state.calmAudio ? 'on' : 'off');
       document.getElementById('calmAudioBtn').textContent = state.calmAudio ? '🔔 Suara: On' : '🔕 Suara: Off';
     }
-
     function toggleBreathing() {
       if (state.breathTimer) { stopBreathing(); return; }
       state.breathSeconds = 60;
@@ -1805,7 +2022,14 @@
       if (age <= 49) return '40-49';
       return '50+';
     }
-    function setZodiacTab(tab) { state.zodiacTab = tab; calcZodiac(); }
+    function setZodiacTab(tab) {
+      if (tab === 'weekly' && !state.supporter) {
+        openUpgradeModal();
+        showToast('Ramalan mingguan khusus Supporter 5k ✨');
+        return;
+      }
+      state.zodiacTab = tab; calcZodiac();
+    }
     function calcZodiac() {
       const val = document.getElementById('birthDate').value || '1998-09-23';
       const time = document.getElementById('birthTime').value || '08:00';
@@ -1834,7 +2058,7 @@
         <p style="margin:0 0 12px;"><strong>Tantangan:</strong> ${sign.challenge}</p>
         <div class="chip-row" style="margin-bottom:8px;">
           <button class="mode-chip ${state.zodiacTab === 'daily' ? 'active' : ''}" type="button" onclick="setZodiacTab('daily')">Harian</button>
-          <button class="mode-chip ${state.zodiacTab === 'weekly' ? 'active' : ''}" type="button" onclick="setZodiacTab('weekly')">Mingguan</button>
+          <button class="mode-chip ${state.zodiacTab === 'weekly' ? 'active' : ''}" type="button" onclick="setZodiacTab('weekly')">Mingguan ${state.supporter ? '' : '🔒'}</button>
         </div>
         <div class="soft-note" style="margin-bottom:12px;">${forecastText}</div>
         <h4 style="margin-bottom:8px;">Fase Hidup Lifetime</h4>
@@ -1885,15 +2109,22 @@
       showToast('Semua jurnal dihapus');
     }
     function exportJournals(fmt) {
+      if (!state.supporter) {
+        openUpgradeModal();
+        showToast('Export jurnal khusus Supporter 5k 📓');
+        return;
+      }
       if (!state.journals.length) { showToast('Belum ada jurnal untuk diekspor.'); return; }
       const content = fmt === 'json'
         ? JSON.stringify(state.journals, null, 2)
         : state.journals.map(j => `[${j.date}] ${j.mood}\n- ${[j.g1, j.g2, j.g3].filter(Boolean).join('\n- ')}\nSurat: ${j.letter || '-'}\n`).join('\n---\n');
       const blob = new Blob([content], { type: fmt === 'json' ? 'application/json' : 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = `jurnal-curhatin.${fmt}`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast(`Jurnal diekspor ke .${fmt.toUpperCase()}`);
     }
     function renderJournals() {
@@ -1931,6 +2162,97 @@
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
+    // Upgrade 5k
+    function openUpgradeModal() { document.getElementById('upgradeModal').classList.add('open'); }
+    function closeUpgradeModal() { document.getElementById('upgradeModal').classList.remove('open'); }
+    function copyUpgradeInfo() {
+      const teks = 'Upgrade 5k Curhatin — QRIS atas nama tool_ai, nominal Rp5.000. Sesudah bayar, kirim bukti transfer ke WhatsApp admin 6282338630260.';
+      const ta = document.createElement('textarea');
+      ta.value = teks;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Info pembayaran tersalin 💗');
+      } catch (_) {
+        showToast(teks);
+      }
+      ta.remove();
+    }
+
+    // Auth & Supporter 5k
+    function switchAuthTab(tab) {
+      document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegBtn').classList.toggle('active', tab === 'register');
+      document.getElementById('authLoginForm').style.display = tab === 'login' ? 'flex' : 'none';
+      document.getElementById('authRegForm').style.display = tab === 'register' ? 'flex' : 'none';
+    }
+    function doRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+      const gender = document.getElementById('regGender').value;
+      const age = document.getElementById('regAge').value;
+      if (!email || !pass || pass.length < 4) { showToast('Isi email & password min. 4 karakter ya'); return; }
+      if (state.users.some(u => u.email === email)) { showToast('Email sudah terdaftar, silakan Masuk'); switchAuthTab('login'); return; }
+      const user = { name, email, pass, gender, age };
+      state.users.push(user);
+      localStorage.setItem(STORAGE.users, JSON.stringify(state.users));
+      state.session = { name, email };
+      state.profile = { name, gender, age };
+      localStorage.setItem(STORAGE.session, JSON.stringify(state.session));
+      localStorage.setItem(STORAGE.profile, JSON.stringify(state.profile));
+      document.getElementById('authGate').classList.remove('open');
+      renderProfileBar();
+      showToast('Akun dibuat! Selamat datang di Curhatin 🌷');
+    }
+    function doLogin() {
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const found = state.users.find(u => u.email === email && u.pass === pass);
+      if (!found) { showToast('Email atau password belum cocok'); return; }
+      state.session = { name: found.name, email: found.email };
+      state.profile = { name: found.name, gender: found.gender, age: found.age };
+      localStorage.setItem(STORAGE.session, JSON.stringify(state.session));
+      localStorage.setItem(STORAGE.profile, JSON.stringify(state.profile));
+      document.getElementById('authGate').classList.remove('open');
+      renderProfileBar();
+      showToast(`Selamat datang kembali, ${found.name || 'kamu'} ✨`);
+    }
+    function doLogout() {
+      state.session = null;
+      localStorage.removeItem(STORAGE.session);
+      document.getElementById('authGate').classList.add('open');
+      showToast('Berhasil keluar');
+    }
+    function updateSupporterUI() {
+      document.querySelectorAll('.js-lock').forEach(el => {
+        el.style.display = state.supporter ? 'none' : 'inline-flex';
+      });
+      const topBtn = document.getElementById('upgradeTopBtn');
+      if (topBtn) topBtn.textContent = state.supporter ? '✨ Pro' : '🌷 5k';
+      const msg = document.getElementById('supporterStatusMsg');
+      if (msg) msg.textContent = state.supporter ? '✅ Status: Supporter 5k Aktif! Semua fitur terbuka.' : 'Status saat ini: Gratis';
+      renderCharacters();
+      calcZodiac();
+    }
+    function activateSupporter() {
+      const code = (document.getElementById('activationCodeInput').value || '').trim().toUpperCase();
+      if (!ACTIVATION_CODES.includes(code)) {
+        showToast('Kode aktivasi belum valid');
+        return;
+      }
+      state.supporter = true;
+      localStorage.setItem(STORAGE.supporter, '1');
+      updateSupporterUI();
+      showToast('Supporter 5k aktif! Terima kasih banyak 💗');
+    }
+    function checkAuthGate() {
+      if (!state.session) document.getElementById('authGate').classList.add('open');
+      else document.getElementById('authGate').classList.remove('open');
+      updateSupporterUI();
+    }
+
     document.getElementById('chatInput').addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
     });
@@ -1951,29 +2273,8 @@
       calcZodiac();
       renderChat();
       renderJournals();
+      checkAuthGate();
     };
-  
-    function openUpgradeModal(){ document.getElementById('upgradeModal').classList.add('open'); }
-    function closeUpgradeModal(){ document.getElementById('upgradeModal').classList.remove('open'); }
-    function copyUpgradeInfo(){
-      const teks='Upgrade 5k Curhatin — QRIS atas nama tool_ai, nominal Rp5.000. Sesudah bayar, kirim bukti transfer ke WhatsApp admin 6282338630260.';
-      if(navigator.clipboard){ navigator.clipboard.writeText(teks).then(()=>showToast('Info pembayaran tersalin 💗')); }
-      else { showToast(teks); }
-    }
-
-    const SUPPORTER_CODES=['CURHAT5K','AYUNARA5K','LEGA5000'];
-    function refreshSupporterStatus(){
-      const el=document.getElementById('supporterStatus'); if(!el) return;
-      el.textContent = localStorage.getItem('curhatin_supporter5k')==='1' ? 'Supporter 5k aktif di perangkat ini 💗' : '';
-    }
-    function activateSupporter(){
-      const code=(document.getElementById('activationCode').value||'').trim().toUpperCase();
-      if(SUPPORTER_CODES.includes(code)){
-        localStorage.setItem('curhatin_supporter5k','1');
-        refreshSupporterStatus(); showToast('Supporter 5k aktif 💗');
-      } else { showToast('Kodenya belum cocok, cek lagi ya'); }
-    }
-    refreshSupporterStatus();
-</script>
+  </script>
 </body>
 </html>
