@@ -842,6 +842,15 @@
     .bottom-nav { z-index: 60; }
 
     .char-card .lock-badge { position:absolute; top:10px; right:10px; font-size:1rem; background:linear-gradient(180deg,#ffe9a8,#ffd166); box-shadow:inset 0 2px 0 #fff,0 4px 8px rgba(180,130,20,.3); }
+
+    .char-grid { display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding:6px 2px 14px; scrollbar-width:none; }
+    .char-grid::-webkit-scrollbar{display:none}
+    .char-card { flex:0 0 72%; max-width:300px; scroll-snap-align:center; padding:0 !important; overflow:hidden; text-align:left; }
+    .char-photo { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+    .char-info { padding:14px 16px 16px; }
+    .char-name { font-size:1.15rem; }
+    .char-role { font-size:.86rem; line-height:1.45; }
+    .custom-char-form input,.custom-char-form textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:12px 14px;border:2px solid var(--border);background:var(--input-bg);color:var(--ink);font:inherit}
   </style>
 </head>
 <body>
@@ -920,8 +929,17 @@
 
       <div class="card">
         <h3>Pilih Karakter Pendamping</h3>
-        <p class="muted" style="margin-top:4px;">Bisa diganti kapan saja, gaya balasnya beda-beda.</p>
+        <p class="muted" style="margin-top:4px;">Geser buat lihat karakternya. Bio di bawah gambar membentuk gaya chat-nya.</p>
         <div class="char-grid" id="charGrid"></div>
+
+        <div class="custom-char-form" style="margin-top:14px;text-align:left;">
+          <h4 style="margin:0 0 4px;">💗 Buat Karakter Favoritmu</h4>
+          <p class="muted" style="font-size:.82rem;margin:0 0 8px;">Unggah gambar dan tulis bio singkatnya. Bio itu yang membentuk gaya chat-nya.</p>
+          <input id="customImg" type="file" accept="image/*" />
+          <input id="customName" placeholder="Nama karakter, mis. Raka" />
+          <textarea id="customBio" rows="3" placeholder="Bio singkat: sifat, gaya bicara, panggilan sayang, hal yang dia suka..."></textarea>
+          <button class="pill-btn small" style="width:100%;" type="button" onclick="saveCustomChar()">Simpan & Pakai Karakter Ini</button>
+        </div>
         <button class="pill-btn" style="width:100%;margin-top:12px;" type="button" onclick="switchPage('curhat')">
           💬 Mulai Curhat di Curhatin
         </button>
@@ -1237,37 +1255,37 @@
 
     const CHARACTERS = {
       nara: {
-        id: 'nara', name: 'Nara', role: 'Mukena pink bunga, lembut islami & dzikir',
+        id: 'nara', img: './char-nara.jpg', name: 'Nara', role: 'Mukena pink bunga, lembut islami & dzikir',
         emoji: '🧕🏻', acc: '🌸', color: '#e08aa8', bg: '#ffe8f0',
         greeting: 'Assalamu’alaikum, sayang. Mukena pinknya udah siap nemenin kamu. Pelan-pelan ya, mau cerita apa hari ini?',
         prompt: 'Kamu adalah Nara, teman curhat bernuansa islami yang sangat lembut, menenangkan, bahasa halus, suka mengajak dzikir/doa ringan tanpa menggurui. Kamu bukan psikolog dan tidak boleh mendiagnosis.'
       },
       kakak: {
-        id: 'kakak', name: 'Kakak', role: 'Perhatian keibuan, hangat & sabar',
+        id: 'kakak', img: './char-kakak.jpg', name: 'Kakak', role: 'Perhatian keibuan, hangat & sabar',
         emoji: '🫂', acc: '🌷', color: '#d9829b', bg: '#fae5ec',
         greeting: 'Sini cerita, pelan-pelan aja. Kakak dengerin semuanya tanpa buru-buru.',
         prompt: 'Kamu adalah Kakak yang perhatian, keibuan, hangat, dan sabar. Sering gunakan kalimat lembut seperti "sini cerita, pelan-pelan aja". Kamu bukan psikolog dan tidak boleh mendiagnosis.'
       },
       bestie: {
-        id: 'bestie', name: 'Bestie', role: 'Receh santai gaul, lucu tapi peduli',
+        id: 'bestie', img: './char-bestie.jpg', name: 'Bestie', role: 'Receh santai gaul, lucu tapi peduli',
         emoji: '🫶', acc: '⚡', color: '#9e7be0', bg: '#efe7fc',
         greeting: 'Sini duduk sebelah aku! Mau ngomel, receh, atau nangis? Dua-duanya valid, gas cerita.',
         prompt: 'Kamu adalah Bestie yang receh, santai, gaul, lucu bikin ketawa, tapi tetap tulus peduli. Kamu bukan psikolog dan tidak boleh mendiagnosis.'
       },
       bijak: {
-        id: 'bijak', name: 'Bijak', role: 'Tenang reflektif, bertanya balik',
+        id: 'bijak', img: './char-bijak.jpg', name: 'Bijak', role: 'Tenang reflektif, bertanya balik',
         emoji: '🦉', acc: '🌿', color: '#6d9b85', bg: '#e2f0e8',
         greeting: 'Tarik napas dulu sebentar. Bagian mana dari hari ini yang paling menarik perhatianmu?',
         prompt: 'Kamu adalah Bijak, pendamping tenang dan reflektif. Suka bertanya balik dengan 1-2 pertanyaan terbuka yang membantu user menjernihkan pikiran. Bukan psikolog dan tidak boleh mendiagnosis.'
       },
       mochi: {
-        id: 'mochi', name: 'Mochi', role: 'Kucing cute, pendek gemas, minim nasihat',
+        id: 'mochi', img: './char-mochi.jpg', name: 'Mochi', role: 'Kucing cute, pendek gemas, minim nasihat',
         emoji: '🐱', acc: '🐾', color: '#e59b78', bg: '#fff0e6',
         greeting: 'Meow~ Mochi di sini. *nyundul pelan* Cerita dikit aja gapapa.',
         prompt: 'Kamu adalah Mochi, kucing cute yang menggemaskan. Balas sangat pendek (1-2 kalimat saja), gemas, minim nasihat, penuh kehangatan. Bukan psikolog.'
       },
       bintang: {
-        id: 'bintang', name: 'Bintang', role: 'Peramal zodiak friendly & puitis',
+        id: 'bintang', img: './char-bintang.jpg', name: 'Bintang', role: 'Peramal zodiak friendly & puitis',
         emoji: '🌠', acc: '✨', color: '#9a72f2', bg: '#e8defd',
         greeting: 'Langit malam lagi ramah buat dengerin kamu. Ceritain apa yang lagi berputar di kepala?',
         prompt: 'Kamu adalah Bintang, peramal zodiak friendly dengan nuansa bintang yang puitis, hangat, dan bersifat hiburan refleksi. Bukan psikolog dan tidak boleh mendiagnosis.'
@@ -1486,24 +1504,46 @@
       document.getElementById('greetingTitle').textContent = `Lagi ${moodObj.label.toLowerCase()} ya? Pelan-pelan ✨`;
     }
 
+
+    function loadCustomChars(){ try{return JSON.parse(localStorage.getItem('curhatin_custom_chars')||'{}')}catch(_){return{}} }
+    function getChar(id){ return CHARACTERS[id] || loadCustomChars()[id] || CHARACTERS.kakak; }
+    function saveCustomChar(){
+      const name=document.getElementById('customName').value.trim();
+      const bio=document.getElementById('customBio').value.trim();
+      const file=document.getElementById('customImg').files[0];
+      if(!name||!bio||!file){showToast('Isi nama, bio, dan unggah gambarnya dulu ya');return;}
+      const reader=new FileReader();
+      reader.onload=()=>{
+        const id='custom'+Date.now();
+        const chars=loadCustomChars();
+        chars[id]={id,custom:true,name,role:bio,img:reader.result,emoji:'💗',acc:'💗',color:'#e07fa0',bg:'#ffecf3',
+          greeting:`Hai, aku ${name}. ${bio} Sini cerita sama aku, pelan-pelan aja.`,
+          prompt:`Kamu adalah ${name}. Deskripsi karakter: ${bio}. Balas selalu sesuai kepribadian dan gaya bicara dalam deskripsi itu, hangat dan natural dalam Bahasa Indonesia. Kamu teman curhat, bukan psikolog, tidak boleh mendiagnosis.`};
+        try{localStorage.setItem('curhatin_custom_chars',JSON.stringify(chars));}
+        catch(_){showToast('Gambarnya kegedean, coba yang lebih kecil ya');return;}
+        state.char=id; localStorage.setItem(STORAGE.char,id);
+        renderCharacters(); renderChat(); showToast(`${name} sudah jadi pendampingmu 💗`);
+      };
+      reader.readAsDataURL(file);
+    }
     function renderCharacters() {
       const grid = document.getElementById('charGrid');
-      grid.innerHTML = Object.values(CHARACTERS).map(c => {
-        const locked = !state.supporter && !FREE_CHARS.includes(c.id);
+      const allChars = {...CHARACTERS, ...loadCustomChars()};
+      grid.innerHTML = Object.values(allChars).map(c => {
+        const locked = !state.supporter && !FREE_CHARS.includes(c.id) && !c.custom;
         return `
         <button class="char-card ${state.char === c.id ? 'active' : ''} ${locked ? 'locked' : ''}"
           style="--char-color:${c.color};--char-bg:${c.bg};--char-acc:'${c.acc}';"
           type="button" onclick="selectCharacter('${c.id}')">
-          <div class="char-top">
-            <div class="avatar-css">${c.emoji}</div>
-            <div>
-              <div class="char-name">${c.name}${locked ? ' <span class="lock-badge">👑</span>' : ''}</div>
-              <div class="char-role">${c.role}</div>
-            </div>
+          ${locked ? '<span class="lock-badge">👑</span>' : ''}
+          <img class="char-photo" src="${c.img}" alt="${c.name}" loading="lazy" />
+          <div class="char-info">
+            <div class="char-name">${c.name}</div>
+            <div class="char-role">${c.role}</div>
           </div>
         </button>`;
       }).join('');
-      const active = CHARACTERS[state.char];
+      const active = getChar(state.char);
       document.documentElement.style.setProperty('--accent', active.color);
       document.documentElement.style.setProperty('--accent-soft', active.bg);
       document.getElementById('activeCharSub').textContent = `Pendamping: ${active.name}`;
@@ -1511,7 +1551,7 @@
     }
 
     function selectCharacter(id) {
-      if (!state.supporter && !FREE_CHARS.includes(id)) {
+      if (!state.supporter && !FREE_CHARS.includes(id) && !getChar(id).custom) {
         openUpgradeModal();
         showToast('Karakter ini khusus Supporter 5k 🌷');
         return;
@@ -1520,7 +1560,7 @@
       localStorage.setItem(STORAGE.char, id);
       renderCharacters();
       renderChat();
-      showToast(`Pendamping diganti ke ${CHARACTERS[id].name}`);
+      showToast(`Pendamping diganti ke ${getChar(id).name}`);
     }
 
     function refreshFortune() {
@@ -1554,7 +1594,7 @@
           charId: state.char,
           finished: false,
           createdAt: new Date().toLocaleString('id-ID'),
-          messages: [{ role: 'ai', text: CHARACTERS[state.char].greeting }]
+          messages: [{ role: 'ai', text: getChar(state.char).greeting }]
         };
         state.chats.unshift(session);
         persistChats();
@@ -1572,7 +1612,7 @@
           : '';
         return `<div class="bubble ${m.role}">${escapeHtml(m.text)}${ttsControl}</div>`;
       }).join('');
-      if (isTyping) html += `<div class="bubble typing">${CHARACTERS[state.char].name} sedang mengetik...</div>`;
+      if (isTyping) html += `<div class="bubble typing">${getChar(state.char).name} sedang mengetik...</div>`;
       box.innerHTML = html;
       box.scrollTop = box.scrollHeight;
     }
@@ -1758,7 +1798,7 @@
     }
 
     async function generateCompanionReply(userText, history) {
-      const char = CHARACTERS[state.char];
+      const char = getChar(state.char);
       const modeObj = MODES.find(m => m.id === state.mode);
       const prof = state.profile
         ? `Nama panggilan: ${state.profile.name || 'belum diisi'}, gender: ${state.profile.gender}, usia: ${state.profile.age} tahun.`
@@ -1826,7 +1866,7 @@
       persistChats();
 
       const summary = userMsgs.length
-        ? `Kamu sudah berbagi ${userMsgs.length} pesan bersama ${CHARACTERS[state.char].name} dengan mood ${state.mood}. Terima kasih sudah jujur pada perasaanmu.`
+        ? `Kamu sudah berbagi ${userMsgs.length} pesan bersama ${getChar(state.char).name} dengan mood ${state.mood}. Terima kasih sudah jujur pada perasaanmu.`
         : 'Kamu sudah menyempatkan berhenti sejenak di Curhatin. Itu langkah yang sangat baik.';
       const empower = 'Kamu sudah cukup berusaha untuk hari ini, dan kamu berhak beristirahat dengan tenang.';
       state.lastSummary = `Curhatin — Aku Sudah Lega 🌷\n\n${summary}\n"${empower}"\n\ncreated by Ayunara studio`;
