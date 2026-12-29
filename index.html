@@ -1780,13 +1780,41 @@
       if (aiText) return aiText;
 
       const callName = state.profile?.name ? `${state.profile.name}` : 'kamu';
+      const t = userText.toLowerCase();
+      const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+      let tema = 'ceritamu';
+      if (/capek|lelah|kerja|deadline|tugas/.test(t)) tema='capeknya';
+      else if (/sedih|nangis|kecewa|sakit hati/.test(t)) tema='sedihnya';
+      else if (/cemas|takut|khawatir|overthinking|panik/.test(t)) tema='cemasnya';
+      else if (/marah|kesel|jengkel/.test(t)) tema='keselnya';
+      else if (/sendiri|sepi|kosong|hampa/.test(t)) tema='sepinya';
+      else if (/senang|bahagia|lega|syukur|berhasil/.test(t)) tema='senangnya';
+      const solusi = modeObj.id === 'solusi';
       const byChar = {
-        nara: `Dengerin ${callName} bikin hati ikut pelan. Coba tarik napas dan bisikkan "Astaghfirullah" sekali aja. ${modeObj.id === 'solusi' ? 'Langkah kecil apa yang paling ringan buat 10 menit ke depan?' : 'Aku di sini nemenin.'}`,
-        kakak: `Peluk hangat dulu buat ${callName}. Wajar banget ngerasa ${state.mood}. ${modeObj.id === 'solusi' ? 'Kalau kita pecah jadi satu hal kecil, mana yang paling bikin lega?' : 'Sini cerita, pelan-pelan aja.'}`,
-        bestie: `Waduh, valid banget sih ${callName} ngerasa gitu 😭 ${modeObj.id === 'solusi' ? 'Pilih 1 hal yang bisa kamu kontrol hari ini, sisanya biarin dulu.' : 'Sini aku dengerin sampe tuntas.'}`,
-        bijak: `Di balik cerita ${callName} tadi, bagian mana yang paling menyentuh energi atau ketenanganmu hari ini?`,
-        mochi: `Meow~ *elus pelan* ${state.mood} boleh kok, ${callName}. Pelan ya.`,
-        bintang: `Bintang-bintang lagi nyuruh ${callName} rehat bentar. ${modeObj.id === 'solusi' ? 'Cahaya kecilnya ada di langkah pertama yang paling ramah.' : 'Ceritamu aman di langit ini.'}`
+        nara: pick([
+          `Aku dengerin, ${callName}. ${tema} kerasa banget dari ceritamu. Tarik napas pelan, bisikkan "Astaghfirullah" sekali, nggak usah buru-buru kuat. ${solusi?'Habis ini, satu langkah paling ringan apa yang bisa kamu ambil?':'Aku temenin di sini, lanjutin aja ceritanya.'}`,
+          `Ya Allah, berat juga ya yang kamu pikul, ${callName}. Nggak apa-apa berhenti sebentar. ${solusi?'Kita urai satu-satu, mulai dari yang paling mengganjal aja.':'Ceritain pelan-pelan, aku nggak ke mana-mana.'}`
+        ]),
+        kakak: pick([
+          `Sini, peluk dulu, ${callName}. Wajar banget kamu ngerasa gitu, ${tema} memang nggak gampang. ${solusi?'Kalau dipecah kecil-kecil, bagian mana yang paling bisa kita beresin duluan?':'Nggak usah ditahan, cerita aja sampe lega.'}`,
+          `Duh, ${callName}... denger ceritamu aku ikut nyesek. Kamu sudah berusaha sejauh ini, itu nggak kecil. ${solusi?'Mau kita cari jalan keluarnya bareng, pelan-pelan?':'Aku dengerin, lanjutin ya.'}`
+        ]),
+        bestie: pick([
+          `Bestieee 😭 ${tema} valid banget, aku ngerti kenapa kamu sampe gitu. ${solusi?'Oke mode waras: satu hal yang bisa kamu kontrol hari ini apa? Sisanya parkir dulu.':'Gas, tumpahin semua di sini, aku tim kamu.'}`,
+          `Waduh, itu sih aku juga bakal ${state.mood}, ${callName}. Serius, kamu nggak lebay. ${solusi?'Kita akalin bareng yuk, mulai dari yang paling gampang.':'Lanjut, aku masih dengerin kok.'}`
+        ]),
+        bijak: pick([
+          `Terima kasih sudah jujur, ${callName}. Dari ceritamu, ${tema} tampaknya yang paling minta diperhatikan. ${solusi?'Langkah kecil apa yang paling selaras dengan tenagamu hari ini?':'Bagian mana yang paling ingin kamu pahami dulu?'}`,
+          `Aku menangkap ada lelah yang lama disimpan di balik ceritamu, ${callName}. ${solusi?'Kalau hari ini cukup satu perubahan kecil, kamu pilih yang mana?':'Apa yang sebenarnya paling kamu butuhkan saat ini?'}`
+        ]),
+        mochi: pick([
+          `Meow~ *nempel di kaki ${callName}* ${tema} boleh kok. Mochi temenin, pelan-pelan ya 🐾`,
+          `Purr... ${callName} hebat sudah cerita. Istirahat bentar bareng Mochi yuk 🐱`
+        ]),
+        bintang: pick([
+          `Langit malam ini lagi lembut buat ${callName} ✨ ${tema} bukan tanda kamu gagal, cuma musim yang lagi lewat. ${solusi?'Cahaya kecilmu hari ini: satu langkah ramah buat dirimu sendiri.':'Ceritamu aman di langit ini, lanjutin ya.'}`,
+          `Bintang-bintang bilang ${callName} perlu rehat, bukan menyerah 🌙 ${solusi?'Pilih satu hal kecil yang bikin hatimu lebih ringan malam ini.':'Aku dengerin dari sini, pelan aja.'}`
+        ])
       };
       return byChar[state.char];
     }
