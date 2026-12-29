@@ -899,7 +899,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="icon-pill-btn" id="upgradeTopBtn" type="button" onclick="openUpgradeModal()">🌷 5k</button>
+        <button class="icon-pill-btn" id="upgradeTopBtn" type="button" onclick="openUpgradeModal()">👑 5k</button>
         <button class="icon-pill-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Ganti mode siang atau malam">
           <span id="themeIcon">☀️</span>
         </button>
@@ -935,7 +935,7 @@
       </div>
 
       <div class="card" style="text-align:center;">
-        <h3>🌷 Upgrade 5k</h3>
+        <h3>👑 Upgrade 5k</h3>
         <p class="muted" style="margin:6px 0 12px;">Dukung Curhatin tetap hidup &amp; buka Voice Note, TTS, 6 karakter, Zodiak Mingguan, Export Jurnal, dan Kartu PNG.</p>
         <button class="pill-btn" style="width:100%;" type="button" onclick="openUpgradeModal()">💗 Upgrade 5k via QRIS</button>
       </div>
@@ -961,7 +961,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
           <h3 id="chatHeaderTitle">Curhat bareng Kakak</h3>
-          <button class="pill-btn small secondary" type="button" onclick="openHistoryModal()">🗂️ Riwayat</button>
+          <div style="display:flex;gap:8px;align-items:center;"><button class="pill-btn small secondary" type="button" onclick="openHistoryModal()">🗂️ Riwayat</button><button class="icon-pill-btn" type="button" onclick="switchPage('beranda')" aria-label="Tutup jendela chat" title="Tutup chat" style="width:38px;height:38px;padding:0;font-size:1.15rem;line-height:1;">×</button></div>
         </div>
         <div class="mode-pills" id="modePills"></div>
 
@@ -989,7 +989,7 @@
         <p id="summaryText" style="margin:8px 0;line-height:1.55;"></p>
         <div class="soft-note" id="empowerText" style="font-weight:700;margin-bottom:10px;"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="pill-btn small" type="button" onclick="downloadSummaryPng()">🖼️ Unduh Kartu PNG <span class="lock-badge js-lock">🔒</span></button>
+          <button class="pill-btn small" type="button" onclick="downloadSummaryPng()">🖼️ Unduh Kartu PNG <span class="lock-badge js-lock">👑</span></button>
           <button class="pill-btn small secondary" type="button" onclick="copySummaryText()">📋 Salin Teks</button>
         </div>
       </div>
@@ -1119,8 +1119,8 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
           <h3>Entri Tersimpan</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="pill-btn small secondary" type="button" onclick="exportJournals('txt')">.TXT <span class="lock-badge js-lock">🔒</span></button>
-            <button class="pill-btn small secondary" type="button" onclick="exportJournals('json')">.JSON <span class="lock-badge js-lock">🔒</span></button>
+            <button class="pill-btn small secondary" type="button" onclick="exportJournals('txt')">.TXT <span class="lock-badge js-lock">👑</span></button>
+            <button class="pill-btn small secondary" type="button" onclick="exportJournals('json')">.JSON <span class="lock-badge js-lock">👑</span></button>
             <button class="pill-btn small danger" type="button" onclick="clearJournals()">Hapus</button>
           </div>
         </div>
@@ -1141,7 +1141,7 @@
   <!-- Modal Upgrade 5k -->
   <div class="modal-backdrop" id="upgradeModal">
     <div class="modal-card" style="text-align:center;">
-      <h3>🌷 Upgrade 5k Curhatin</h3>
+      <h3>👑 Upgrade 5k Curhatin</h3>
       <p class="muted" style="margin:6px 0 12px;">Scan QRIS ini dari e-wallet atau m-banking apa pun. Nominalnya <strong>Rp5.000</strong>.</p>
       <div class="qris-box">
         <div style="font-weight:800;font-size:0.98rem;">tool_ai</div>
@@ -1495,7 +1495,7 @@
           <div class="char-top">
             <div class="avatar-css">${c.emoji}</div>
             <div>
-              <div class="char-name">${c.name}${locked ? ' <span class="lock-badge">5k</span>' : ''}</div>
+              <div class="char-name">${c.name}${locked ? ' <span class="lock-badge">👑 5k</span>' : ''}</div>
               <div class="char-role">${c.role}</div>
             </div>
           </div>
@@ -2058,7 +2058,7 @@
         <p style="margin:0 0 12px;"><strong>Tantangan:</strong> ${sign.challenge}</p>
         <div class="chip-row" style="margin-bottom:8px;">
           <button class="mode-chip ${state.zodiacTab === 'daily' ? 'active' : ''}" type="button" onclick="setZodiacTab('daily')">Harian</button>
-          <button class="mode-chip ${state.zodiacTab === 'weekly' ? 'active' : ''}" type="button" onclick="setZodiacTab('weekly')">Mingguan ${state.supporter ? '' : '🔒'}</button>
+          <button class="mode-chip ${state.zodiacTab === 'weekly' ? 'active' : ''}" type="button" onclick="setZodiacTab('weekly')">Mingguan ${state.supporter ? '' : '👑'}</button>
         </div>
         <div class="soft-note" style="margin-bottom:12px;">${forecastText}</div>
         <h4 style="margin-bottom:8px;">Fase Hidup Lifetime</h4>
@@ -2230,7 +2230,7 @@
         el.style.display = state.supporter ? 'none' : 'inline-flex';
       });
       const topBtn = document.getElementById('upgradeTopBtn');
-      if (topBtn) topBtn.textContent = state.supporter ? '✨ Pro' : '🌷 5k';
+      if (topBtn) topBtn.textContent = state.supporter ? '👑 Pro' : '👑 5k';
       const msg = document.getElementById('supporterStatusMsg');
       if (msg) msg.textContent = state.supporter ? '✅ Status: Supporter 5k Aktif! Semua fitur terbuka.' : 'Status saat ini: Gratis';
       renderCharacters();
