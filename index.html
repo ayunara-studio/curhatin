@@ -935,6 +935,7 @@
         <p class="muted" style="margin-top:4px;">Geser buat lihat karakternya. Bio di bawah gambar membentuk gaya chat-nya.</p>
         <div class="char-grid" id="charGrid"></div>
 
+<div id="charBioPanel" style="margin:4px 2px 0;padding:16px 18px;border-radius:24px;background:linear-gradient(180deg,#fff,#fff5f8);box-shadow:inset 0 2px 0 #fff,0 10px 24px rgba(190,110,140,.18);text-align:left;"><div id="charBioName" style="font-weight:800;font-size:1.05rem;"></div><p id="charBioText" style="margin:6px 0 0;line-height:1.55;color:var(--muted);"></p></div>
         <div class="custom-char-form" style="margin-top:14px;text-align:left;">
           <h4 style="margin:0 0 4px;">💗 Buat Karakter Favoritmu</h4>
           <p class="muted" style="font-size:.82rem;margin:0 0 8px;">Unggah gambar dan tulis bio singkatnya. Bio itu yang membentuk gaya chat-nya.</p>
@@ -1534,21 +1535,23 @@
       let best=null,bd=1e9;
       grid.querySelectorAll('.char-card').forEach(c=>{const r=c.getBoundingClientRect();const d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=c;}});
       grid.querySelectorAll('.char-card').forEach(c=>c.classList.toggle('center-pop',c===best));
+      if(best){const n=document.getElementById('charBioName'),t=document.getElementById('charBioText');if(n)n.textContent=best.dataset.name;if(t)t.textContent=best.dataset.bio;}
     }
     function renderCharacters() {
       const grid = document.getElementById('charGrid');
       const allChars = {...CHARACTERS, ...loadCustomChars()};
-      grid.innerHTML = Object.values(allChars).map(c => {
+      const ORDER=['nara','kakak','bestie','bintang','chloe','rahman','aminah','raka','dimas','fauzan','bima','arka','galang'];
+      grid.innerHTML = [...ORDER.map(id=>allChars[id]).filter(Boolean), ...Object.values(allChars).filter(c=>!ORDER.includes(c.id))].map(c => {
         const locked = !state.supporter && !FREE_CHARS.includes(c.id) && !c.custom;
         return `
         <button class="char-card ${state.char === c.id ? 'active' : ''} ${locked ? 'locked' : ''}"
           style="--char-color:${c.color};--char-bg:${c.bg};--char-acc:'${c.acc}';"
-          type="button" onclick="selectCharacter('${c.id}')">
+          type="button" data-name="${c.name}" data-bio="${c.role.replace(/"/g,'&quot;')}" onclick="selectCharacter('${c.id}')">
           ${locked ? '<span class="lock-badge">👑</span>' : ''}
           <img class="char-photo" src="${c.img}" alt="${c.name}" loading="lazy" />
           <div class="char-info">
             <div class="char-name">${c.name}</div>
-            <div class="char-role">${c.role}</div>
+            
           </div>
         </button>`;
       }).join('');
