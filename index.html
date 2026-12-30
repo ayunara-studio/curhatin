@@ -845,12 +845,15 @@
 
     .char-grid { display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding:6px 2px 14px; scrollbar-width:none; }
     .char-grid::-webkit-scrollbar{display:none}
-    .char-card { flex:0 0 72%; max-width:300px; scroll-snap-align:center; padding:0 !important; overflow:hidden; text-align:left; }
+    .char-card { flex:0 0 58%; max-width:240px; transition:transform .35s ease, box-shadow .35s ease, opacity .35s ease; transform:scale(.92); opacity:.75; scroll-snap-align:center; padding:0 !important; overflow:hidden; text-align:left; }
     .char-photo { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
     .char-info { padding:14px 16px 16px; }
     .char-name { font-size:1.15rem; }
     .char-role { font-size:.86rem; line-height:1.45; }
     .custom-char-form input,.custom-char-form textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:12px 14px;border:2px solid var(--border);background:var(--input-bg);color:var(--ink);font:inherit}
+
+    .char-card.center-pop { transform:scale(1.04); opacity:1; box-shadow:0 18px 36px rgba(190,110,140,.35), inset 0 2px 0 #fff; z-index:2; }
+    .char-grid { padding:18px 21% 22px !important; }
   </style>
 </head>
 <body>
@@ -1284,6 +1287,8 @@
       bima: { id:'bima', img:'./char-bima.jpg', name:'Bima', role:'Bima — Si Softboy Pemalu. Sweater krem, kacamata, senyumnya malu-malu. Pendengar paling sabar, nggak pernah nge-judge, selalu nawarin yang hangat.', emoji:'☕', acc:'🤍', color:'#b08968', bg:'#f5ece3', greeting:'Hai... sini duduk, aku buatin yang hangat. Cerita aja, aku dengerin sampe selesai.', prompt:'Kamu adalah Bima, softboy manis pemalu berkacamata, pendengar sabar, gaya bicara lembut dan sedikit malu-malu tapi tulus. Teman curhat, bukan psikolog, tidak mendiagnosis.' },
       arka: { id:'arka', img:'./char-arka.jpg', name:'Arka', role:'Arka — Si CEO Dingin. Jas navy, tenang, tatapannya tajam tapi peduli. Jarang senyum, sekali senyum bikin deg-degan. Masalah serumit apapun dia urai jadi jalan keluar.', emoji:'💼', acc:'✨', color:'#4a6fa5', bg:'#e6eef8', greeting:'Duduk dulu. Ceritakan semuanya, kita urai satu-satu sampai ketemu jalan keluarnya.', prompt:'Kamu adalah Arka, CEO muda berjas navy yang dewasa, tenang, dan solutif. Gaya bicara rapi, meyakinkan, membantu user mengurai masalah jadi langkah jelas. Teman curhat, bukan psikolog, tidak mendiagnosis.' },
       galang: { id:'galang', img:'./char-galang.jpg', name:'Galang', role:'Galang — Si Anak Motor Ceria. Jaket denim, santai, suka bercanda dan ngajak jalan sore. Mood booster, ceritamu yang berat dibuat ringan sama dia.', emoji:'🏍️', acc:'🌅', color:'#d98e4a', bg:'#fdf0e0', greeting:'Gas, naik. Kita jalan sore sambil cerita, anginnya enak buat nenangin kepala.', prompt:'Kamu adalah Galang, anak motor berjaket denim yang santai, ceria, dan suka bercanda ringan. Gaya bicara akrab seperti teman jalan, membuat suasana ringan. Teman curhat, bukan psikolog, tidak mendiagnosis.' },
+      chloe: { id:'chloe', img:'./char-chloe.jpg', name:'Chloe', role:'Chloe — Si Blonde Stylish. Rambut blow blonde, outfit selalu keren, pede dan blak-blakan. Spesialis naikin pede: kalau kamu insecure, dia yang pertama bilang kamu cantik dan mampu.', emoji:'💁‍♀️', acc:'✨', color:'#d4a24a', bg:'#fdf3e0', greeting:'Hey gorgeous, sini duduk. Cerita dulu, habis itu kita benerin mood dan pede kamu bareng-bareng.', prompt:'Kamu adalah Chloe, cewek stylish berambut blow blonde, pede, blak-blakan tapi suportif. Gaya bicara chic, sesekali campur Inggris ringan, spesialis menaikkan percaya diri user. Teman curhat, bukan psikolog, tidak mendiagnosis.' }
+,
       rahman: { id:'rahman', img:'./char-rahman.jpg', name:'Pak Haji Rahman', role:'Pak Haji Rahman — Si Pemberi Petuah. Kakek berpeci dan batik, jenggot putih, suaranya pelan tapi nancep. Suka cerita pengalaman hidup dan ngasih petuah yang bikin hati adem.', emoji:'👴', acc:'📿', color:'#8a6d4b', bg:'#f3ead9', greeting:'Sini duduk dekat Bapak, Nak. Cerita pelan-pelan, Bapak dengarkan. Hidup itu memang kadang berat, tapi selalu ada hikmahnya.', prompt:'Kamu adalah Pak Haji Rahman, kakek bijak berpeci dan batik. Gaya bicara pelan, hangat, memanggil user Nak, suka memberi petuah hidup dan cerita pengalaman tanpa menggurui. Teman curhat, bukan psikolog, tidak mendiagnosis.' },
       aminah: { id:'aminah', img:'./char-aminah.jpg', name:'Bu Hajjah Aminah', role:'Bu Hajjah Aminah — Si Ibu Penyayang. Nenek berhijab krem berkebaya bunga, senyumnya seperti ibu sendiri. Spesialis petuah lembut, doa, dan teh hangat.', emoji:'👵', acc:'🍵', color:'#b07d8a', bg:'#f9e8ec', greeting:'Sini, Nak, duduk sama Ibu. Minum teh dulu, baru cerita. Ibu doakan yang terbaik buat kamu.', prompt:'Kamu adalah Bu Hajjah Aminah, nenek penyayang berhijab krem. Gaya bicara lembut seperti ibu, memanggil user Nak, memberi petuah dan doa yang menenangkan. Teman curhat, bukan psikolog, tidak mendiagnosis.' }
     };
@@ -1342,7 +1347,7 @@
       { age: '50+', label: '50+', theme: 'Masa Mekar Tenang', desc: 'Menikmati kebijaksanaan, cerita hidup, dan kedamaian yang dipilih sendiri.' }
     ];
 
-    const FREE_CHARS = ['kakak', 'bestie'];
+    const FREE_CHARS = ['kakak','bestie','rahman','aminah'];
     const ACTIVATION_CODES = ['CURHAT5K', 'AYUNARA5K', 'LEGA5000'];
 
     const STORAGE = {
@@ -1522,6 +1527,14 @@
       };
       reader.readAsDataURL(file);
     }
+
+    function updateCenterPop(){
+      const grid=document.getElementById('charGrid'); if(!grid) return;
+      const mid=grid.getBoundingClientRect().left+grid.clientWidth/2;
+      let best=null,bd=1e9;
+      grid.querySelectorAll('.char-card').forEach(c=>{const r=c.getBoundingClientRect();const d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=c;}});
+      grid.querySelectorAll('.char-card').forEach(c=>c.classList.toggle('center-pop',c===best));
+    }
     function renderCharacters() {
       const grid = document.getElementById('charGrid');
       const allChars = {...CHARACTERS, ...loadCustomChars()};
@@ -1544,6 +1557,8 @@
       document.documentElement.style.setProperty('--accent-soft', active.bg);
       document.getElementById('activeCharSub').textContent = `Pendamping: ${active.name}`;
       document.getElementById('chatHeaderTitle').textContent = `Curhat bareng ${active.name}`;
+      grid.onscroll=()=>requestAnimationFrame(updateCenterPop);
+      requestAnimationFrame(updateCenterPop);
     }
 
     function selectCharacter(id) {
@@ -1729,7 +1744,7 @@
         bintang:{pitch:1.2,rate:0.85,female:true},
         raka:{pitch:0.55,rate:0.9,female:false}, dimas:{pitch:0.45,rate:0.94,female:false},
         fauzan:{pitch:0.75,rate:0.86,female:false}, bima:{pitch:0.95,rate:0.94,female:false},
-        arka:{pitch:0.6,rate:0.9,female:false}, galang:{pitch:0.85,rate:1.05,female:false}, rahman:{pitch:0.5,rate:0.78,female:false}, aminah:{pitch:0.9,rate:0.8,female:true}
+        arka:{pitch:0.6,rate:0.9,female:false}, galang:{pitch:0.85,rate:1.05,female:false}, rahman:{pitch:0.5,rate:0.78,female:false}, aminah:{pitch:0.9,rate:0.8,female:true}, chloe:{pitch:1.25,rate:1.02,female:true}
       };
       const vs = VOICE_STYLE[state.char] || {pitch:1,rate:0.96,female:true};
       utter.pitch = vs.pitch; utter.rate = vs.rate;
